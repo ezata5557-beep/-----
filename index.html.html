@@ -1,0 +1,3022 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة ابداع/لنضال الخا</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Changa:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS: التصميم الكامل للموقع (ستايل داكن احترافي مُنقح) --- */
+        :root {
+            /* الألوان الأساسية الافتراضية (الأزرق النيون) */
+            --primary-color: #00bcd4; 
+            --secondary-color: #ff9800; 
+            --bg-color: #121212; 
+            --card-bg-color: rgba(30, 30, 30, 0.9);
+            --border-color: rgba(0, 188, 212, 0.5);
+            --text-color: #e0e0e0;
+            --shadow-color: rgba(0, 188, 212, 0.7);
+            --danger-color: #f44336;
+            /* متغير لون خلفية الماتريكس (قابل للتغيير) */
+            --matrix-color: #00bcd4; 
+        }
+
+        /* متغيرات الألوان الإضافية للتبديل */
+        .blue-mode {
+            --primary-color: #00bcd4; /* أزرق نيون */
+            --secondary-color: #ff9800; 
+            --border-color: rgba(0, 188, 212, 0.5);
+            --shadow-color: rgba(0, 188, 212, 0.7);
+            --matrix-color: #00bcd4;
+        }
+
+        .green-mode {
+            --primary-color: #00ff41; /* أخضر نيون */
+            --secondary-color: #ff9800; 
+            --border-color: rgba(0, 255, 65, 0.5);
+            --shadow-color: rgba(0, 255, 65, 0.7);
+            --matrix-color: #00ff41; 
+        }
+        
+        .purple-mode {
+            --primary-color: #9c27b0; /* بنفسجي نيون */
+            --secondary-color: #ff9800; 
+            --border-color: rgba(156, 39, 176, 0.5);
+            --shadow-color: rgba(156, 39, 176, 0.7);
+            --matrix-color: #9c27b0; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-size: 18px;
+        }
+
+        /* خلفية الماتريكس المتحركة */
+        #matrix-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+
+        header {
+            display: flex; align-items: center; justify-content: center;
+            padding: 30px 20px 20px; text-align: center; flex-direction: column;
+            gap: 15px; background: rgba(18, 18, 18, 0.9);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo-container h1 {
+            font-size: 3rem; color: var(--primary-color);
+            text-shadow: 0 0 15px var(--shadow-color);
+            font-family: 'Cairo', sans-serif; font-weight: 900;
+        }
+
+        /* --- روبوت الترحيب الجديد والمكبر --- */
+        .welcome-robot {
+            display: flex; align-items: center;
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px solid var(--border-color);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Changa', sans-serif; 
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+        }
+        .welcome-robot i {
+            font-size: 2.5rem;
+            margin-left: 20px; 
+            color: var(--primary-color);
+            animation: pulse-robot 2s infinite alternate;
+        }
+        @keyframes pulse-robot {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .hidden { display: none !important; }
+
+        /* تنسيق الشبكة الرئيسية */
+        .section-title {
+            text-align: center; margin-bottom: 30px; margin-top: 40px;
+            font-size: 2.2rem; color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.7);
+            font-weight: 700;
+        }
+
+        .categories-grid, .tools-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; 
+        }
+
+        .card {
+            background: var(--card-bg-color); border: 2px solid var(--border-color);
+            border-radius: 15px; padding: 30px; cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            min-height: 150px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03); 
+            border-color: var(--primary-color);
+            box-shadow: 0 0 25px var(--shadow-color);
+        }
+
+        .card i {
+            font-size: 3rem; color: var(--primary-color);
+            margin-bottom: 15px; text-shadow: 0 0 10px var(--shadow-color);
+        }
+
+        .card h3 { font-size: 1.5rem; color: var(--text-color); font-weight: 700; }
+
+        /* شاشات الأدوات والنصائح (الـ Terminal) */
+        .tool-view {
+            background-color: rgba(0, 0, 0, 0.95); border: 3px solid var(--primary-color);
+            border-radius: 15px; padding: 35px; max-width: 1000px;
+            margin: 40px auto; font-family: 'Share Tech Mono', monospace;
+            box-shadow: 0 0 40px var(--shadow-color);
+            position: relative; 
+        }
+        
+        /* تأثير Matrix داخل أقسام معينة (زي البرمجة) */
+        .tool-view.matrix-overlay {
+            /* هنا هنحط الخلفية المتحركة */
+            background-color: transparent; 
+            border-color: var(--matrix-color);
+        }
+
+        /* تنسيق أقسام البرمجة واللغات الفرعية */
+        .sub-sections-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px; margin-top: 30px;
+        }
+        .sub-section-card {
+            padding: 20px; border: 2px dashed var(--secondary-color);
+            border-radius: 10px; text-align: center; background: #252525;
+            transition: transform 0.3s;
+            cursor: pointer; 
+        }
+        .sub-section-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.5);
+        }
+
+        .sub-section-card h4 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 5px;}
+        .sub-section-card p { font-size: 1rem; color: #aaa; margin-bottom: 15px;}
+
+        /* --- 1. الأزرار النيون السميكة الجديدة (The Thick Buttons) --- */
+        .app-button {
+            background-color: transparent; 
+            color: var(--primary-color); 
+            border: 3px solid var(--primary-color); 
+            padding: 15px 30px; 
+            margin: 8px 5px;
+            border-radius: 10px; 
+            cursor: pointer;
+            font-size: 1.3rem; 
+            transition: 0.5s ease-in-out; 
+            font-family: 'Changa', sans-serif;
+            font-weight: 900; 
+            text-shadow: 0 0 7px var(--primary-color); 
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.5); 
+        }
+        
+        /* تأثير التحريك (Hover) - الزر يتوهج ويضيء */
+        .app-button:hover {
+            background-color: var(--primary-color); 
+            color: var(--bg-color); 
+            box-shadow: 0 0 30px var(--primary-color), 0 0 60px var(--primary-color); 
+            transform: scale(1.05); 
+            text-shadow: none;
+        }
+        
+        /* الأزرار الحمراء (مثل إعادة الضبط/الحذف) */
+        .app-button[style*="danger"] { 
+            color: var(--danger-color) !important;
+            border-color: var(--danger-color) !important;
+            box-shadow: 0 0 10px rgba(244, 67, 54, 0.5) !important;
+            text-shadow: 0 0 7px var(--danger-color) !important;
+        }
+        .app-button[style*="danger"]:hover {
+            background-color: var(--danger-color) !important;
+            color: #fff !important;
+            box-shadow: 0 0 30px var(--danger-color), 0 0 60px var(--danger-color) !important;
+        }
+        
+        /* --- تنسيق خاص لأزرار "انطلق" داخل العوالم الفرعية --- */
+        .sub-section-card a.app-button,
+        .feature-card a.app-button {
+            border-radius: 6px;
+            font-size: 1.1rem;
+            color: #000; 
+            box-shadow: 0 0 10px currentColor; 
+            border: none;
+            padding: 10px 15px;
+            font-weight: 700;
+            box-shadow: 0 0 10px currentColor; 
+            text-shadow: none;
+        }
+        
+        /* تعديل الهوفر لأزرار الانطلاق */
+        .sub-section-card a.app-button:hover,
+        .feature-card a.app-button:hover {
+            box-shadow: 0 0 20px currentColor, 0 0 35px currentColor; 
+            color: #fff; 
+            background-color: var(--bg-color) !important; 
+            border: 2px solid currentColor !important; 
+            transform: scale(1.03); 
+        }
+
+        /* تنسيق قسم أهمية المادة */
+        .importance-box {
+            background: rgba(255, 152, 0, 0.1); 
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px; margin-bottom: 25px; border-radius: 5px;
+        }
+        .importance-box h4 { color: var(--secondary-color); margin-bottom: 8px; font-size: 1.3rem; font-family: 'Changa', sans-serif;}
+        .importance-box p { font-size: 1.1rem; line-height: 1.6; font-family: 'Changa', sans-serif;}
+
+        /* تنسيق الآلة الحاسبة */
+        .calculator-body {
+            background: #333;
+            border: 5px solid #555;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 450px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        
+        #math-display {
+            background: #1e1e1e;
+            color: #00ff00;
+            border: 3px inset #008800;
+            font-size: 2.5rem !important; 
+            height: 60px;
+            margin-bottom: 15px;
+            text-align: right;
+            padding: 5px 10px;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .calc-keys-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-button {
+            background-color: #555;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .calc-button:hover { background-color: #777; }
+        .calc-button[data-value="="] { background-color: var(--secondary-color); color: #000; grid-row: 4 / span 2; }
+        .calc-button[data-value="="]:hover { background-color: #ffb74d; }
+        .calc-button[data-value="C"] { background-color: var(--danger-color); }
+        .calc-button[data-value="C"]:hover { background-color: #e57373; }
+        /* نهاية تنسيق الآلة الحاسبة */
+
+        /* ------------------------------------------------ */
+        /* --- 2. تصميم العوالم الفرعية (Sub-Views) --- */
+        /* ------------------------------------------------ */
+        #sub-view {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 999; 
+            background-color: var(--bg-color);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            overflow-y: auto;
+            padding-top: 100px;
+            transition: background-image 0.5s ease-in-out;
+            background-blend-mode: overlay; 
+        }
+
+        #sub-view-content {
+            background: rgba(18, 18, 18, 0.95); 
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+        }
+        
+        .sub-view-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+        }
+        .sub-view-header h2 { 
+            font-size: 3rem; 
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--shadow-color);
+            font-family: 'Changa', sans-serif;
+        }
+
+        /* تنسيق الأقسام داخل العالم */
+        .world-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        /* كروت الميزات داخل العالم الفرعي */
+        .feature-card {
+            border: 2px solid var(--primary-color);
+            border-radius: 10px; 
+            padding: 20px; 
+            background: rgba(30, 30, 30, 0.9); 
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            box-shadow: 0 0 20px var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .feature-card h3 { 
+            font-size: 1.4rem; 
+            font-family: 'Changa', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        /* زر تحويل وضع الماتريكس (الروبوت) */
+        #color-switcher-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--primary-color);
+            border: 3px solid var(--text-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--primary-color);
+            transition: all 0.3s;
+        }
+        #color-switcher-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 30px var(--primary-color);
+        }
+        #color-switcher-btn i {
+            font-size: 2.5rem;
+            color: var(--bg-color); /* لون الروبوت داكن */
+            transition: color 0.3s;
+        }
+        
+        /* قائمة اختيار الألوان الجديدة */
+        #color-options-menu {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--card-bg-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 0 20px var(--shadow-color);
+            display: none; /* مخفية بشكل افتراضي */
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .color-option-btn {
+            padding: 10px 20px;
+            border: 2px solid #555;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Changa', sans-serif;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+        .color-option-btn:hover {
+            transform: scale(1.05);
+        }
+        .color-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-left: 10px;
+            border: 1px solid #fff;
+        }
+        /* تلوين أزرار الأوضاع */
+        .color-option-btn[data-mode="blue"] { border-color: #00bcd4; background: rgba(0, 188, 212, 0.1); }
+        .color-option-btn[data-mode="green"] { border-color: #00ff41; background: rgba(0, 255, 65, 0.1); }
+        .color-option-btn[data-mode="purple"] { border-color: #9c27b0; background: rgba(156, 39, 176, 0.1); }
+        .color-option-btn.active {
+             box-shadow: 0 0 10px var(--primary-color);
+             background-color: var(--primary-color);
+             color: var(--bg-color);
+        }
+
+
+        /* Media Queries للتجاوبية */
+        @media (max-width: 768px) {
+            .logo-container h1 { font-size: 2.2rem; }
+            .welcome-robot { font-size: 1.2rem; }
+            .app-button { padding: 10px 20px; font-size: 1.1rem; }
+            .sub-view-header h2 { font-size: 2.2rem; }
+            .sub-view-header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body id="body-main" class="blue-mode"> <canvas id="matrix-background"></canvas>
+    
+    <audio id="alarm-sound-1" src="https://assets.mixkit.co/sfx/download/mixkit-software-application-alert-995.wav" preload="auto"></audio>
+    <audio id="alarm-sound-2" src="https://assets.mixkit.co/sfx/download/mixkit-arcade-bonus-alert-882.wav" preload="auto"></audio>
+
+    <div id="color-switcher-btn" title="تغيير لون الماتريكس"><i class="fas fa-robot"></i></div>
+    
+    <div id="color-options-menu">
+        <button class="color-option-btn active" data-mode="blue">
+            <span class="color-dot" style="background-color: #00bcd4;"></span>
+            الوضع الأزرق (Default)
+        </button>
+        <button class="color-option-btn" data-mode="green">
+            <span class="color-dot" style="background-color: #00ff41;"></span>
+            الوضع الأخضر (Matrix)
+        </button>
+        <button class="color-option-btn" data-mode="purple">
+            <span class="color-dot" style="background-color: #9c27b0;"></span>
+            الوضع البنفسجي
+        </button>
+    </div>
+
+
+    <header>
+        <div class="logo-container">
+            <img src="https://i.ibb.co/7C924c5/shield.png" alt="شعار مدرسة النضال" style="width: 80px; height: 80px; border-radius: 50%;">
+            <h1>النضال مصنع الأبطال</h1>
+        </div>
+        <div class="welcome-robot">
+            <i class="fas fa-robot"></i>
+            <span>أهلاً أيها الطلاب في مصنع الأبطال لمدرسة النضال</span>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home-view">
+            
+            <h2 class="section-title">الأقسام الإرشادية</h2>
+            <div class="categories-grid">
+                <div class="card" data-category="time" data-importance="time" data-image-key="time_management"><i class="fas fa-hourglass-half"></i><h3>إدارة الوقت</h3></div>
+                <div class="card" data-category="tech" data-importance="tech" data-image-key="programming"><i class="fas fa-code"></i><h3>البرمجة (عوالم)</h3></div>
+                <div class="card" data-category="science" data-importance="science" data-image-key="science"><i class="fas fa-atom"></i><h3>العلوم</h3></div>
+                <div class="card" data-category="math" data-importance="math" data-image-key="math"><i class="fas fa-infinity"></i><h3>الرياضيات</h3></div>
+                <div class="card" data-category="social" data-importance="social" data-image-key="history"><i class="fas fa-landmark"></i><h3>الدراسات والتاريخ</h3></div>
+                <div class="card" data-category="islam" data-importance="islam" data-image-key="islamic"><i class="fas fa-kaaba"></i><h3>الدين الإسلامي</h3></div>
+                <div class="card" data-category="health" data-importance="health" data-image-key="mental_health"><i class="fas fa-heartbeat"></i><h3>الصحة النفسية</h3></div>
+                <div class="card" data-category="career" data-importance="career" data-image-key="career_skills"><i class="fas fa-briefcase"></i><h3>المهارات الوظيفية</h3></div>
+                <div class="card" data-category="softskills" data-importance="softskills" data-image-key="soft_skills"><i class="fas fa-comments"></i><h3>التطوير الذاتي</h3></div>
+                <div class="card" data-category="finance" data-importance="finance" data-image-key="finance"><i class="fas fa-coins"></i><h3>الإدارة المالية</h3></div>
+                <div class="card" data-category="languages" data-importance="languages" data-image-key="languages"><i class="fas fa-language"></i><h3>اللغات (عوالم)</h3></div>
+            </div>
+
+            <h2 class="section-title">أدوات الطالب</h2>
+            <div class="tools-grid">
+                <div class="card" data-tool="timer"><i class="fas fa-stopwatch"></i><h3>مؤقت التركيز (مطور)</h3></div>
+                <div class="card" data-tool="todo"><i class="fas fa-tasks"></i><h3>قائمة المهام</h3></div>
+                <div class="card" data-tool="schedule"><i class="fas fa-calendar-alt"></i><h3>جدول المذاكرة (ديناميكي)</h3></div>
+                <div class="card" data-tool="math-calc"><i class="fas fa-calculator"></i><h3>آلة حاسبة رياضية</h3></div>
+            </div>
+
+        </section>
+
+        <section id="tips-view" class="tool-view hidden">
+            <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="terminal-title"></span>
+                <button class="app-button back-button" data-target="home-view">خروج</button>
+            </div>
+            <div id="importance-container">
+                </div>
+            <div id="tips-container">
+                 </div>
+            <div id="controls" style="text-align: center; margin-top: 20px;">
+                <button id="next-tip-button" class="app-button">أظهر نصيحة أخرى</button>
+            </div>
+        </section>
+        
+        <section id="timer-view" class="tool-view hidden">
+            <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 1.5rem; color: var(--primary-color);">App: Focus_Timer.exe</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--secondary-color);">مؤقت التركيز (تقنية بومودورو)</h3>
+            
+            <div id="timer-display" style="font-size: 5rem; text-align: center; margin-bottom: 20px; color: var(--text-color); font-family: 'Share Tech Mono', monospace;">25:00</div>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <label for="timer-input" style="color: var(--primary-color); font-size: 1.2rem;">مدة التركيز (بالدقائق):</label>
+                <input type="number" id="timer-input" value="25" min="1" max="120" style="padding: 8px; font-size: 1.1rem; border-radius: 5px; border: 1px solid #333; background: #222; color: #fff; width: 80px; margin-right: 15px;">
+                
+                <label for="alarm-selector" style="color: var(--primary-color); font-size: 1.2rem; margin-right: 15px;">صوت المنبه:</label>
+                <select id="alarm-selector" style="padding: 8px; font-size: 1.1rem; border-radius: 5px; border: 1px solid #333; background: #222; color: #fff;">
+                    <option value="alarm-sound-1">تنبيه نظام 1</option>
+                    <option value="alarm-sound-2">تنبيه لعبة 2</option>
+                </select>
+            </div>
+            
+            <div style="text-align: center;">
+                <button id="start-timer-btn" class="app-button">إبدأ التركيز</button>
+                <button id="reset-timer-btn" class="app-button" style="color: var(--danger-color); border-color: var(--danger-color);">إعادة ضبط</button>
+            </div>
+        </section>
+
+        <section id="math-calc-view" class="tool-view hidden">
+            <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 1.5rem; color: var(--primary-color);">App: Math_Calc.struct</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            <div class="calculator-body">
+                <input type="text" id="math-display" value="0" readonly>
+                <div class="calc-keys-grid">
+                    <button class="calc-button" data-value="C">C</button>
+                    <button class="calc-button" data-value="<">&larr;</button>
+                    <button class="calc-button" data-value="÷">÷</button>
+                    <button class="calc-button" data-value="*">×</button>
+                    
+                    <button class="calc-button" data-value="7">7</button>
+                    <button class="calc-button" data-value="8">8</button>
+                    <button class="calc-button" data-value="9">9</button>
+                    <button class="calc-button" data-value="-">-</button>
+                    
+                    <button class="calc-button" data-value="4">4</button>
+                    <button class="calc-button" data-value="5">5</button>
+                    <button class="calc-button" data-value="6">6</button>
+                    <button class="calc-button" data-value="+">+</button>
+                    
+                    <button class="calc-button" data-value="1">1</button>
+                    <button class="calc-button" data-value="2">2</button>
+                    <button class="calc-button" data-value="3">3</button>
+                    
+                    <button class="calc-button" data-value="=" data-is-equal style="grid-row: 4 / span 2;">=</button>
+                    
+                    <button class="calc-button" data-value="0" style="grid-column: span 2;">0</button>
+                    <button class="calc-button" data-value=".">.</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-view" class="tool-view matrix-overlay hidden">
+             <canvas id="matrix-tech-background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.1; border-radius: 15px;"></canvas>
+
+            <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 10;">
+                <span style="font-size: 1.5rem; color: var(--primary-color);">App: Tech_Worlds.navigator</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--secondary-color); font-family: 'Changa', sans-serif; position: relative; z-index: 10;">اختر عالم البرمجة الذي تريد استكشافه:</h3>
+            
+            <div class="sub-sections-grid" style="position: relative; z-index: 10;">
+                <div class="sub-section-card open-sub-view" data-sub-category="frontend">
+                    <i class="fas fa-desktop" style="color: #00bcd4;"></i>
+                    <h4>عالم الواجهة الأمامية (Front-End)</h4>
+                    <p>بناء وتصميم واجهة المستخدم التفاعلية.</p>
+                </div>
+                
+                <div class="sub-section-card open-sub-view" data-sub-category="backend">
+                    <i class="fas fa-server" style="color: #66cc33;"></i>
+                    <h4>عالم الواجهة الخلفية (Back-End)</h4>
+                    <p>إدارة الخوادم، قواعد البيانات والمنطق البرمجي.</p>
+                </div>
+
+                <div class="sub-section-card open-sub-view" data-sub-category="cyber">
+                    <i class="fas fa-lock" style="color: #00ff00;"></i>
+                    <h4>عالم الأمن السيبراني</h4>
+                    <p>حماية الأنظمة والبيانات من الاختراقات والهجمات.</p>
+                </div>
+                
+                <div class="sub-section-card open-sub-view" data-sub-category="ai">
+                    <i class="fas fa-brain" style="color: #ff9800;"></i>
+                    <h4>عالم الذكاء الاصطناعي</h4>
+                    <p>تعلم الآلة وتحليل البيانات وبناء النماذج الذكية.</p>
+                </div>
+
+                <div class="sub-section-card">
+                    <i class="fas fa-mobile-alt" style="color: #f44336;"></i>
+                    <h4>عالم تطوير تطبيقات الموبايل</h4>
+                    <p>تصميم وبرمجة تطبيقات الأندرويد والـ iOS.</p>
+                    <a href="https://www.udemy.com/topic/mobile-app-development/" target="_blank" class="app-button" style="background: #f44336;">انطلق</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="languages-view" class="tool-view hidden">
+             <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 1.5rem; color: var(--primary-color);">App: Language_Worlds.navigator</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--secondary-color); font-family: 'Changa', sans-serif;">اختر لغة تبدأ استكشاف عوالمها:</h3>
+
+            <div class="sub-sections-grid">
+                <div class="sub-section-card open-sub-view" data-sub-category="english">
+                    <i class="fas fa-united-kingdom" style="color: #f44336;"></i>
+                    <h4>اللغة الإنجليزية</h4>
+                    <p>أهم لغة في العالم الأكاديمي والوظيفي.</p>
+                </div>
+                
+                <div class="sub-section-card open-sub-view" data-sub-category="french">
+                    <i class="fas fa-flag-fr" style="color: #00bcd4;"></i>
+                    <h4>اللغة الفرنسية</h4>
+                    <p>لغة الثقافة والفنون والدراسة في فرنسا.</p>
+                </div>
+                
+                <div class="sub-section-card">
+                    <i class="fas fa-flag-de" style="color: #ff9800;"></i>
+                    <h4>اللغة الألمانية</h4>
+                    <p>مفتاح للدراسة والعمل في ألمانيا.</p>
+                    <a href="https://www.dw.com/ar/تعلم-الألمانية/s-9611" target="_blank" class="app-button" style="background: #ff9800;">انطلق</a>
+                </div>
+
+                <div class="sub-section-card">
+                    <i class="fas fa-flag-cn" style="color: #ff0000;"></i>
+                    <h4>اللغة الصينية (الماندرين)</h4>
+                    <p>لغة الأعمال والتجارة المستقبلية.</p>
+                    <a href="https://www.chinesepod.com/" target="_blank" class="app-button" style="background: #ff0000; color: #fff;">انطلق</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="todo-view" class="tool-view hidden">
+             <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 1.5rem; color: var(--primary-color);">App: ToDo_List.task</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            
+            <h3 style="color: var(--secondary-color); margin-bottom: 15px; font-family: 'Changa', sans-serif;">أضف مهمة جديدة:</h3>
+            <div style="display: flex; margin-bottom: 20px; gap: 10px;">
+                <input type="text" id="todo-input" placeholder="اكتب مهمتك هنا..." style="flex-grow: 1; padding: 12px; font-size: 1.1rem; border-radius: 5px; border: 1px solid #333; background: #222; color: #fff;">
+                <button id="add-todo-btn" class="app-button" style="padding: 12px 20px;">إضافة مهمة</button>
+            </div>
+            
+            <h3 style="color: var(--primary-color); margin-bottom: 15px; font-family: 'Changa', sans-serif;">قائمة المهام:</h3>
+            <ul id="todo-list" style="list-style: none; padding: 0;">
+                </ul>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button id="clear-completed-btn" class="app-button" style="color: var(--danger-color); border-color: var(--danger-color);">حذف المهام المكتملة</button>
+            </div>
+        </section>
+        
+        <section id="schedule-view" class="tool-view hidden">
+            <div class="terminal-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="terminal-title" style="font-size: 1.5rem; color: var(--primary-color);">App: Study_Schedule.grid</span>
+                <button class="app-button back-button" data-target="home-view">رجوع</button>
+            </div>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 15px; color: var(--secondary-color); text-align: center; font-family: 'Changa', sans-serif;">**اضغط على أي خانة في الجدول لتعديلها. سيتم حفظ الجدول تلقائيًا.**</p>
+
+            <div id="schedule-container" style="overflow-x: auto;">
+                <style>
+                    #study-schedule-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                    #study-schedule-table th, #study-schedule-table td { 
+                        border: 1px solid #444; padding: 12px; text-align: center;
+                        font-family: 'Changa', sans-serif; font-size: 1rem;
+                    }
+                    #study-schedule-table th { background-color: #333; color: var(--primary-color); }
+                    #study-schedule-table td { 
+                        background-color: #222; 
+                        cursor: pointer; 
+                        transition: background-color 0.2s;
+                        white-space: nowrap;
+                    }
+                    #study-schedule-table td:hover { background-color: #444; }
+                </style>
+                <table id="study-schedule-table">
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>الفترة 1<br>(8:00 - 10:00)</th>
+                            <th>الفترة 2<br>(10:30 - 12:30)</th>
+                            <th>الفترة 3<br>(4:00 - 6:00)</th>
+                            <th>الفترة 4<br>(7:30 - 9:30)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    
+    <div id="running-timer-alert" class="hidden" style="position: fixed; bottom: 20px; right: 20px; background: rgba(0, 188, 212, 0.9); color: #000; padding: 10px 15px; border-radius: 8px; font-size: 1.3rem; font-family: 'Share Tech Mono', monospace; cursor: pointer; box-shadow: 0 0 20px var(--primary-color);">
+        <span id="alert-display">25:00</span> - <span style="font-family: 'Changa', sans-serif;">يعمل...</span>
+    </div>
+
+    <section id="sub-view" class="hidden">
+        <div id="sub-view-content">
+            <div class="sub-view-header">
+                <h2 id="sub-view-title">عالم ...</h2>
+                <button class="app-button" id="close-sub-view-btn">الخروج من العالم</button>
+            </div>
+            
+            <div id="sub-view-importance" class="importance-box">
+                </div>
+            
+            <h3 style="color: var(--primary-color); margin-bottom: 15px; font-size: 1.8rem;">أدوات ومسارات هذا العالم:</h3>
+            
+            <div id="world-features-container" class="world-features-grid">
+                </div>
+
+            <div id="world-editor-link" class="feature-card" style="margin-top: 30px; border-left: 5px solid #ff00ff; display: none;">
+                 <h3>محرر أكواد المجال</h3>
+                 <p>جرب كود HTML/CSS/JS مباشرة في بيئة عمل سريعة.</p>
+                 <a href="https://codepen.io/pen/" target="_blank" class="app-button" style="background: #ff00ff; color: #000;">فتح CodePen Now</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. تأثير خلفية الماتريكس (معدل لاستخدام متغير CSS) ---
+            const canvas = document.getElementById('matrix-background');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()';
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            for (let x = 0; x < columns; x++) drops[x] = 1;
+
+            function drawMatrix(matrixCanvas, matrixContext, customDrops) {
+                // استخدام متغير CSS لضبط اللون
+                const matrixColor = getComputedStyle(document.body).getPropertyValue('--matrix-color').trim(); 
+
+                matrixContext.fillStyle = 'rgba(18, 18, 18, 0.05)'; 
+                matrixContext.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+                matrixContext.fillStyle = matrixColor; 
+                matrixContext.font = fontSize + 'px arial';
+                
+                for (let i = 0; i < customDrops.length; i++) {
+                    const text = letters[Math.floor(Math.random() * letters.length)];
+                    matrixContext.fillText(text, i * fontSize, customDrops[i] * fontSize);
+                    if (customDrops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) customDrops[i] = 0;
+                    customDrops[i]++;
+                }
+            }
+            
+            function mainMatrixLoop() { drawMatrix(canvas, ctx, drops); }
+
+            let mainMatrixInterval = setInterval(mainMatrixLoop, 33);
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            
+            // --- 2. خلفية الماتريكس الخاصة بـ "عالم البرمجة" (Matrix Tech) ---
+            const techCanvas = document.getElementById('matrix-tech-background');
+            const techCtx = techCanvas.getContext('2d');
+            
+            let techDrops = [];
+            let techColumns = 0;
+
+            function initializeTechDrops(canvas, columns) {
+                const newDrops = [];
+                for (let x = 0; x < columns; x++) newDrops[x] = 1;
+                return newDrops;
+            }
+
+            function drawTechMatrix() {
+                // استخدام `techDrops` هنا
+                drawMatrix(techCanvas, techCtx, techDrops);
+            }
+            let techMatrixInterval = null;
+
+            function startTechMatrix() {
+                // إعادة حساب حجم وتهيئة الـ drops
+                techCanvas.width = techCanvas.offsetWidth;
+                techCanvas.height = techCanvas.offsetHeight;
+                techColumns = techCanvas.width / fontSize;
+                techDrops = initializeTechDrops(techCanvas, techColumns); 
+
+                clearInterval(techMatrixInterval); 
+                techMatrixInterval = setInterval(drawTechMatrix, 40);
+            }
+            
+            function stopTechMatrix() {
+                clearInterval(techMatrixInterval);
+                techMatrixInterval = null;
+                techCtx.clearRect(0, 0, techCanvas.width, techCanvas.height); 
+            }
+
+            // --- 3. زر تبديل الألوان (Robot Switcher) ---
+            const body = document.getElementById('body-main');
+            const colorSwitcherBtn = document.getElementById('color-switcher-btn');
+            const colorOptionsMenu = document.getElementById('color-options-menu');
+            const colorOptionBtns = document.querySelectorAll('.color-option-btn');
+            
+            function setMatrixMode(mode) {
+                // إزالة كل الأوضاع ثم إضافة الوضع الجديد
+                body.classList.remove('blue-mode', 'green-mode', 'purple-mode');
+                body.classList.add(mode);
+                
+                // تحديث لون زر الروبوت
+                colorSwitcherBtn.style.backgroundColor = getComputedStyle(document.body).getPropertyValue('--primary-color').trim();
+                
+                // تحديث زر الوضع النشط في القائمة
+                colorOptionBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.mode === mode) {
+                        btn.classList.add('active');
+                    }
+                });
+                // إخفاء القائمة بعد الاختيار
+                colorOptionsMenu.style.display = 'none';
+            }
+            
+            // تعيين الوضع الافتراضي عند التحميل
+            setMatrixMode('blue'); 
+
+            colorSwitcherBtn.addEventListener('click', () => {
+                const isVisible = colorOptionsMenu.style.display === 'flex';
+                colorOptionsMenu.style.display = isVisible ? 'none' : 'flex';
+            });
+
+            colorOptionBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const mode = e.currentTarget.dataset.mode;
+                    setMatrixMode(mode);
+                });
+            });
+
+
+            // --- 4. قاعدة بيانات النصائح والأهمية (كما هي) ---
+            const tipsData = {
+                time: { title: 'System.load("TimeManagement.dll")', tips: ['ابدأ يومك بتحديد أهم 3 أولويات.', 'استخدم قاعدة الدقيقتين: إذا كانت المهمة تستغرق أقل من دقيقتين، قم بها فورًا.', 'خطط لأسبوعك كل يوم أحد.', 'تعلم أن تقول "لا" للمهام غير المهمة.', 'خصص فترات زمنية محددة لوسائل التواصل الاجتماعي.'], importance: { heading: 'أهمية إدارة الوقت:', text: 'إدارة الوقت هي سر النجاح في الدراسة والحياة. إنها تحولك من طالب مشغول إلى طالب منتج يتحكم في يومه ويجد وقتاً للراحة.' } },
+                tech: { title: 'Booting: Tech_and_Programming.exe (نصائح عامة)', tips: ['افهم الأساسيات: HTML, CSS, JavaScript هي قلب الويب.', 'استخدم Git و GitHub لتنظيم مشاريعك.', 'حل المشكلات هو 80% من البرمجة.', 'لا تنسخ وتلصق الكود دون فهمه.', 'ساهم في المشاريع المفتوحة المصدر.'], importance: { heading: 'أهمية البرمجة:', text: 'البرمجة ليست مجرد كود، بل هي لغة المستقبل والمنطق. تعلمها يفتح لك أبواباً وظيفية لا حصر لها ويعلمك التفكير المنهجي لحل المشكلات في كل مجالات الحياة. البرمجة هي قوة العصر الجديد.' } },
+                science: { title: 'Executing: Science_Principles.bin', tips: ['الفرضية هي توقع قابل للاختبار.', 'لا تخف من الفشل في التجارب.', 'اربط المفاهيم العلمية بحياتك اليومية.', 'طور فضولك وشكك دائمًا في المعلومات.', 'فهم المنهج العلمي هو أهم أداة للتفكير.'], importance: { heading: 'أهمية العلوم:', text: 'العلوم هي أساس فهم كيف يعمل الكون. من خلالها، تتعلم كيف تفكر بشكل نقدي وتفهم الظواهر من حولك، مما يجعلك شخصًا مستنيرًا.' } },
+                math: { title: 'Calculating: Math_Logic.lib', tips: ['لا تحفظ القوانين، بل افهم البرهان.', 'حل المسائل بانتظام هو تمرين عقلي.', 'ارسم المشكلة، فالتمثيل البصري يساعد.', 'الخطأ في الرياضيات فرصة للتعلم.', 'علم شخصًا آخر كيفية حل مسألة.'], importance: { heading: 'أهمية الرياضيات:', text: 'الرياضيات هي لغة الكون ومفتاح التفكير المنطقي. إتقانها ضروري لجميع التخصصات المتقدمة (البرمجة، الهندسة، الاقتصاد) وهي تدريب ذهني لا يقدر بثمن.' } },
+                social: { title: 'Loading: History_Archives.dat', tips: ['التاريخ لا يكرر نفسه، لكنه يتناغم.', 'لفهم الحاضر، ادرس الماضي.'], importance: { heading: 'أهمية الدراسات:', text: 'دراسة التاريخ والحضارات تعلمك من أخطاء الماضي وتفهم الصراعات الحالية. إنها توسع أفقك الثقافي.' } },
+                islam: { title: 'Connecting: Islamic_Guidance.sys', tips: ['تدبر آية واحدة خير من قراءة جزء دون فهم.', 'اجعل لسانك رطبًا بذكر الله.'], importance: { heading: 'أهمية الدين الإسلامي:', text: 'دراسة الدين هي أساس سعادة الدنيا والآخرة، وهي منبع الأخلاق والقيم التي تبني شخصيتك القيادية والنافعة للمجتمع.' } },
+                health: { title: 'Init: Health_Protocol.sys', tips: ['النوم 8 ساعات ليس رفاهية، بل ضرورة للعقل.', 'اشرب كمية كافية من الماء يوميًا.'], importance: { heading: 'أهمية الصحة النفسية:', text: 'عقلك السليم في جسم سليم. لا يمكنك التركيز والإبداع دون راحة نفسية وجسدية كافية. صحتك أولاً.' } },
+                career: { title: 'Load: Career_Skills.dll', tips: ['سيرتك الذاتية (CV) هي أول انطباع، اجعلها قوية ومختصرة.', 'التدريب الصيفي أهم من الدرجات أحيانًا.'], importance: { heading: 'أهمية المهارات الوظيفية:', text: 'المهارات الوظيفية هي ما يجعلك متميزًا في سوق العمل. لا يكفي النجاح الأكاديمي، بل تحتاج لمهارات العرض والتفاوض.' } },
+                softskills: { title: 'Run: Soft_Skills_Module.exe', tips: ['الاستماع أهم من التحدث.', 'تقبل النقد البناء واستخدمه للتطور.'], importance: { heading: 'أهمية التطوير الذاتي:', text: 'التطوير الذاتي هو الاستثمار الأفضل. العمل على شخصيتك ومهارات التواصل والقيادة يجعلك أكثر تأثيراً في محيطك.' } },
+                finance: { title: 'Access: Student_Finance.db', tips: ['تتبع مصروفك اليومي (Expenses Tracking) هو أول خطوة.', 'فرق بين "الاحتياجات" و "الرغبات".'], importance: { heading: 'أهمية الإدارة المالية:', text: 'تعلم إدارة المال يمنحك الاستقلال والحرية. اتخاذ قرارات مالية سليمة هو مهارة أساسية لحياة كريمة وناجحة.' } },
+                languages: { title: 'Load: Language_Pack.lib (نصائح عامة)', tips: ['الممارسة اليومية أهم من المذاكرة المكثفة.', 'شاهد أفلام ومسلسلات باللغة التي تتعلمها (بدون ترجمة إذا أمكن).', 'تحدث مع نفسك باللغة الجديدة.'], importance: { heading: 'أهمية اللغات:', text: 'اللغة الإنجليزية هي المفتاح الذهبي للوصول إلى كل محتوى تعليمي حديث، وهي لغة التكنولوجيا والأعمال العالمية. إتقانها يضاعف فرصك المعرفية والوظيفية.' } }
+            };
+            
+            // --- صور الخلفيات (كما هي) ---
+            const backgroundImages = {
+                time_management: 'https://i.ibb.co/6P89B37/time-management-1.jpg',
+                programming: 'https://i.ibb.co/X7zG4N1/programming-main.jpg',
+                science: 'https://i.ibb.co/wB7jFf5/science.jpg', 
+                math: 'https://i.ibb.co/JBRXv5m/math.jpg', 
+                history: 'https://i.ibb.co/2g5S88n/history.jpg', 
+                islamic: 'https://i.ibb.co/6890n9P/islamic.jpg', 
+                mental_health: 'https://i.ibb.co/9vB4wY2/mental-health.jpg', 
+                career_skills: 'https://i.ibb.co/Jmds8L8/career-skills.jpg', 
+                soft_skills: 'https://i.ibb.co/P4w8y0f/soft-skills.jpg', 
+                finance: 'https://i.ibb.co/8Y4nL97/finance.jpg', 
+                languages: 'https://i.ibb.co/4T400hX/languages-main.jpg', 
+            };
+
+            // --- 5. بيانات العوالم الفرعية الجديدة (Sub-Worlds) (كما هي) ---
+            const subWorldsData = {
+                frontend: {
+                    title: 'عالم الواجهة الأمامية (Front-End)',
+                    background: 'https://i.ibb.co/6P89B37/coding-bg.jpg', 
+                    importance: tipsData.tech.importance,
+                    features: [
+                        { icon: 'fab fa-html5', title: 'أساسيات HTML5', description: 'مسار تعلم لبناء الهيكل الأساسي للصفحات.', link: 'https://www.w3schools.com/html/default.asp', color: '#e34c26' },
+                        { icon: 'fab fa-css3-alt', title: 'تعميق CSS/CSS3', description: 'مسار تصميم وتنسيق المواقع والتجاوبية.', link: 'https://www.w3schools.com/css/default.asp', color: '#1572B6' },
+                        { icon: 'fab fa-js-square', title: 'مقدمة JavaScript', description: 'مسار لتعلم التفاعل والمنطق في الواجهة الأمامية.', link: 'https://www.javascript.info/', color: '#F7DF1E' }
+                    ],
+                    hasEditor: true 
+                },
+                backend: {
+                    title: 'عالم الواجهة الخلفية (Back-End)',
+                    background: 'https://i.ibb.co/6P89B37/coding-bg.jpg', 
+                    importance: tipsData.tech.importance,
+                    features: [
+                        { icon: 'fab fa-python', title: 'تعلم بايثون (Python)', description: 'أقوى لغة في الباك إند والذكاء الاصطناعي.', link: 'https://www.programiz.com/python-programming', color: '#3776AB' },
+                        { icon: 'fas fa-database', title: 'قواعد البيانات (SQL)', description: 'تعلم التعامل مع البيانات وتخزينها.', link: 'https://www.sqlzoo.net/', color: '#ff9800' },
+                        { icon: 'fab fa-node-js', title: 'مقدمة في Node.js', description: 'بناء خوادم الويب بمنطق جافاسكريبت.', link: 'https://nodejs.dev/learn', color: '#68A063' }
+                    ],
+                    hasEditor: false
+                },
+                cyber: {
+                    title: 'عالم الأمن السيبراني',
+                    background: 'https://i.ibb.co/1n5bYpT/hacker-bg.jpg', 
+                    importance: tipsData.tech.importance,
+                    features: [
+                        { icon: 'fas fa-shield-alt', title: 'مقدمة في Ethical Hacking', description: 'أهمية اختبار الاختراق الأخلاقي والأدوات.', link: 'https://tryhackme.com/', color: '#00ff00' },
+                        { icon: 'fas fa-terminal', title: 'تعلم Linux Basics', description: 'أساسيات نظام التشغيل الأكثر استخداماً في المجال.', link: 'https://linuxjourney.com/', color: '#fff' },
+                        { icon: 'fas fa-fingerprint', title: 'تعلم التشفير والأمن', description: 'كيف تعمل الخوارزميات وطرق حماية البيانات.', link: 'https://cryptozombies.io/en/course/', color: '#ff00ff' }
+                    ],
+                    hasEditor: false
+                },
+                ai: {
+                    title: 'عالم الذكاء الاصطناعي',
+                    background: 'https://i.ibb.co/T4XwX0K/ai-bg.jpg', 
+                    importance: tipsData.tech.importance,
+                    features: [
+                        { icon: 'fas fa-microchip', title: 'أساسيات بايثون لـ AI', description: 'تعلم لغة بايثون وهي العمود الفقري للذكاء الاصطناعي.', link: 'https://www.datacamp.com/courses/intro-to-python', color: '#3776AB' },
+                        { icon: 'fas fa-robot', title: 'مقدمة في التعلم الآلي', description: 'فهم كيف تتعلم الآلات وكيفية بناء نماذج بسيطة.', link: 'https://www.coursera.org/learn/machine-learning', color: '#ff9800' },
+                        { icon: 'fas fa-cube', title: 'علم البيانات (Data Science)', description: 'التعامل مع البيانات وتنظيفها وتحليلها.', link: 'https://www.kaggle.com/', color: '#00bcd4' }
+                    ],
+                    hasEditor: false
+                },
+                english: {
+                    title: 'عالم اللغة الإنجليزية',
+                    background: 'https://i.ibb.co/gP18Nyr/english-bg.jpg', 
+                    importance: tipsData.languages.importance,
+                    features: [
+                        { icon: 'fas fa-graduation-cap', title: 'معهد القواعد (Grammar)', description: 'دروس مفصلة في القواعد الأساسية والمتقدمة.', link: 'https://www.englishpage.com/', color: '#4a90e2' },
+                        { icon: 'fas fa-microphone-alt', title: 'تمرين النطق (Pronunciation)', description: 'أدوات مساعدة للنطق الصحيح ومخارج الحروف.', link: 'https://forvo.com/', color: '#ff0000' },
+                        { icon: 'fas fa-book-open', title: 'بناء المفردات', description: 'مسارات لزيادة حصيلتك من الكلمات الإنجليزية.', link: 'https://quizlet.com/latest', color: '#7ac037' }
+                    ],
+                    hasEditor: false
+                },
+                french: {
+                    title: 'عالم اللغة الفرنسية',
+                    background: 'https://i.ibb.co/gP18Nyr/french-bg.jpg', 
+                    importance: tipsData.languages.importance,
+                    features: [
+                        { icon: 'fas fa-comment-dots', title: 'جمل ومحادثات شائعة', description: 'مسار لتعلم المحادثات اليومية بالفرنسية.', link: 'https://www.memrise.com/en/french', color: '#3498db' },
+                        { icon: 'fas fa-flag-fr', title: 'قواعد اللغة الفرنسية', description: 'فهم الأساسيات النحوية (Le Grammaire).', link: 'https://www.learn-french-free-online.com/grammar.html', color: '#f1c40f' }
+                    ],
+                    hasEditor: false
+                }
+            };
+            
+            // --- 6. إدارة التنقل بين الشاشات ---
+            const views = document.querySelectorAll('section:not(#sub-view)');
+            const categoryCards = document.querySelectorAll('.card[data-category]');
+            const toolCards = document.querySelectorAll('.card[data-tool]');
+            const backButtons = document.querySelectorAll('.back-button');
+            
+            const subView = document.getElementById('sub-view');
+            const closeSubViewBtn = document.getElementById('close-sub-view-btn');
+            const subViewTitle = document.getElementById('sub-view-title');
+            const subViewImportance = document.getElementById('sub-view-importance');
+            const worldFeaturesContainer = document.getElementById('world-features-container');
+            const worldEditorLink = document.getElementById('world-editor-link');
+
+            // متغير لتخزين الشاشة الأم للرجوع إليها
+            let parentViewId = 'home-view'; 
+
+            function showView(viewId) {
+                views.forEach(view => view.classList.add('hidden'));
+                const targetView = document.getElementById(viewId);
+                
+                // تشغيل/إيقاف خلفية الماتريكس في عالم البرمجة
+                if (viewId === 'tech-view') {
+                    startTechMatrix();
+                } else {
+                    stopTechMatrix();
+                }
+
+                if (targetView) {
+                    targetView.classList.remove('hidden');
+                    if (viewId === 'todo-view') loadTodos();
+                    if (viewId === 'schedule-view') renderSchedule();
+                }
+            }
+            
+            // وظيفة فتح العوالم الفرعية
+            function openSubWorld(categoryKey) {
+                const world = subWorldsData[categoryKey];
+                
+                if (!world) return;
+                
+                // تحديد الشاشة الأم: إذا كانت الفئة الفرعية تابعة للتقنية (tech)
+                if (['frontend', 'backend', 'cyber', 'ai'].includes(categoryKey)) {
+                    parentViewId = 'tech-view';
+                } else if (['english', 'french'].includes(categoryKey)) {
+                    parentViewId = 'languages-view';
+                } else {
+                    parentViewId = 'home-view';
+                }
+
+                // 1. تحديث الخلفية
+                subView.style.setProperty('background-image', `linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('${world.background}')`, 'important');
+                
+                // 2. تحديث المحتوى
+                subViewTitle.textContent = world.title;
+                subViewImportance.innerHTML = `<h4>${world.importance.heading}</h4><p>${world.importance.text}</p>`;
+                
+                // 3. بناء ميزات العالم
+                worldFeaturesContainer.innerHTML = world.features.map(feature => `
+                    <div class="feature-card" style="border: 2px solid ${feature.color}; box-shadow: 0 0 15px ${feature.color}55;">
+                        <h3 style="color: ${feature.color}; margin-bottom: 10px;"><i class="${feature.icon}" style="margin-left: 10px;"></i> ${feature.title}</h3>
+                        <p style="font-family: 'Changa', sans-serif;">${feature.description}</p>
+                        <a href="${feature.link}" target="_blank" class="app-button" style="background: ${feature.color}; color: #000; display: block; width: 100%; margin-top: 15px;">انطلق الآن</a>
+                    </div>
+                `).join('');
+                
+                worldEditorLink.style.display = world.hasEditor ? 'block' : 'none';
+
+                // إخفاء كل الشاشات وفتح الـ Sub-View
+                views.forEach(view => view.classList.add('hidden'));
+                subView.classList.remove('hidden');
+            }
+
+            // إغلاق شاشة العوالم الفرعية
+            closeSubViewBtn.addEventListener('click', () => {
+                subView.classList.add('hidden');
+                // الرجوع للشاشة الأم التي تم تسجيلها (تم تصحيح هذه الجزئية)
+                showView(parentViewId); 
+            });
+
+
+            // فتح الأقسام الرئيسية
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.dataset.category;
+                    const importanceKey = card.dataset.importance; 
+                    const imageKey = card.dataset.imageKey; 
+                    
+                    if (imageKey && backgroundImages[imageKey]) {
+                        document.getElementById('tips-view').style.backgroundImage = `linear-gradient(rgba(0,0,0,0.95), rgba(0,0,0,0.95)), url('${backgroundImages[imageKey]}')`;
+                        document.getElementById('tips-view').style.backgroundSize = 'cover';
+                        document.getElementById('tips-view').style.backgroundPosition = 'center';
+                    }
+                    
+                    if (category === 'tech' || category === 'languages') {
+                         // تعيين الشاشة الأم قبل التحويل
+                        parentViewId = 'home-view'; 
+                        showView(`${category}-view`);
+                    } else {
+                        parentViewId = 'home-view'; 
+                        startTipsSession(category, importanceKey);
+                        showView('tips-view');
+                    }
+                });
+            });
+            
+            // فتح العوالم الفرعية من داخل قسم البرمجة/اللغات 
+            document.querySelectorAll('.sub-section-card.open-sub-view').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // للتأكد أن الضغطة ليست على زرار "انطلق"
+                    if(e.target.tagName !== 'A' && e.target.closest('a') === null) {
+                        const subCategory = e.currentTarget.dataset.subCategory;
+                        openSubWorld(subCategory);
+                    }
+                });
+            });
+
+            // فتح الأدوات
+            toolCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const tool = card.dataset.tool;
+                    showView(`${tool}-view`);
+                });
+            });
+
+            // أزرار الرجوع
+            backButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // إيقاف مصفوفة التقنية عند الرجوع
+                    if (button.closest('#tech-view')) {
+                         stopTechMatrix();
+                    }
+                    showView(button.dataset.target);
+                });
+            });
+
+            // --- 7. نظام النصائح (مع الأهمية) ---
+            const tipsContainer = document.getElementById('tips-container');
+            const importanceContainer = document.getElementById('importance-container');
+            const terminalTitle = document.getElementById('terminal-title');
+            const nextTipButton = document.getElementById('next-tip-button');
+            let currentTips = [];
+            let currentTipIndex = 0;
+
+            function startTipsSession(category, importanceKey) {
+                const data = tipsData[category];
+                currentTips = [...data.tips].sort(() => 0.5 - Math.random()); 
+                currentTipIndex = 0;
+                terminalTitle.textContent = data.title;
+                
+                const importance = tipsData[importanceKey].importance;
+                importanceContainer.innerHTML = `
+                    <div class="importance-box">
+                        <h4>${importance.heading}</h4>
+                        <p>${importance.text}</p>
+                    </div>
+                `;
+                
+                showTip();
+            }
+
+            function showTip() {
+                if (currentTipIndex < currentTips.length) {
+                    const currentTipText = currentTips[currentTipIndex];
+                    tipsContainer.innerHTML = `<div class="tip" style="font-family: 'Share Tech Mono', monospace; color: var(--text-color); margin-bottom: 15px; border-bottom: 1px dashed #444; padding-bottom: 10px;">${currentTipText}</div>`;
+                    nextTipButton.disabled = false;
+                    nextTipButton.textContent = 'أظهر نصيحة أخرى';
+                } else {
+                    tipsContainer.innerHTML = `<div class="tip">لقد اطلعت على جميع النصائح في هذا القسم.</div>`;
+                    nextTipButton.textContent = 'انتهت النصائح!';
+                    nextTipButton.disabled = true;
+                }
+                currentTipIndex++;
+            }
+
+            nextTipButton.addEventListener('click', showTip);
+
+
+            // --- 8. نظام مؤقت التركيز (كما في التعديل السابق) ---
+            const timerInput = document.getElementById('timer-input');
+            const timerDisplay = document.getElementById('timer-display');
+            const startTimerBtn = document.getElementById('start-timer-btn');
+            const resetTimerBtn = document.getElementById('reset-timer-btn');
+            const alarmSelector = document.getElementById('alarm-selector');
+            const runningTimerAlert = document.getElementById('running-timer-alert');
+            const alertDisplay = document.getElementById('alert-display');
+
+            let timerInterval = null;
+            let totalSeconds = 0;
+            let isAlarming = false; 
+
+            function updateTimerDisplay(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                const timeString = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                
+                timerDisplay.textContent = timeString;
+                alertDisplay.textContent = timeString;
+                
+                if (seconds > 0 || timerInterval) {
+                    runningTimerAlert.classList.remove('hidden');
+                } else {
+                    runningTimerAlert.classList.add('hidden');
+                }
+            }
+            
+            function playAlarm() {
+                if (!isAlarming) {
+                    const selectedAlarmId = alarmSelector.value;
+                    const alarmSound = document.getElementById(selectedAlarmId);
+                    if (alarmSound) {
+                        alarmSound.currentTime = 0; 
+                        alarmSound.play().catch(e => console.error("Error playing sound:", e));
+                    }
+                    isAlarming = true;
+                    runningTimerAlert.classList.add('alarm');
+                    alert('انتهى وقت التركيز! حان وقت الراحة. اضغط على المؤقت لإيقاف المنبه وإعادة الضبط.');
+                }
+            }
+            
+            function stopAlarm() {
+                const selectedAlarmId = alarmSelector.value;
+                const alarmSound = document.getElementById(selectedAlarmId);
+                if (alarmSound) alarmSound.pause();
+                isAlarming = false;
+                runningTimerAlert.classList.remove('alarm');
+            }
+
+            function updateTimer() {
+                totalSeconds--;
+                updateTimerDisplay(totalSeconds);
+
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    playAlarm();
+                }
+            }
+
+            function resetTimer() {
+                stopAlarm();
+                clearInterval(timerInterval);
+                timerInterval = null;
+                startTimerBtn.disabled = false;
+                timerInput.disabled = false;
+                alarmSelector.disabled = false;
+                const minutes = parseInt(timerInput.value) || 25;
+                updateTimerDisplay(minutes * 60);
+            }
+
+            function startTimer() {
+                if (!timerInterval) {
+                    const minutes = parseInt(timerInput.value);
+                    if (minutes > 0) {
+                        totalSeconds = minutes * 60;
+                        startTimerBtn.disabled = true;
+                        timerInput.disabled = true;
+                        alarmSelector.disabled = true;
+                        
+                        timerInterval = setInterval(updateTimer, 1000);
+                        updateTimerDisplay(totalSeconds);
+                        runningTimerAlert.classList.remove('alarm');
+                    }
+                }
+            }
+
+            resetTimer(); 
+
+            runningTimerAlert.addEventListener('click', () => {
+                if (isAlarming) {
+                    stopAlarm();
+                    resetTimer();
+                }
+                showView('timer-view');
+            });
+
+            startTimerBtn.addEventListener('click', startTimer);
+            resetTimerBtn.addEventListener('click', resetTimer);
+            
+            // --- 9. نظام قائمة المهام (كما في التعديل السابق) ---
+            const todoInput = document.getElementById('todo-input');
+            const addTodoBtn = document.getElementById('add-todo-btn');
+            const todoList = document.getElementById('todo-list');
+            const clearCompletedBtn = document.getElementById('clear-completed-btn');
+            
+            let todos = JSON.parse(localStorage.getItem('studentTodos')) || [];
+
+            function saveTodos() { localStorage.setItem('studentTodos', JSON.stringify(todos)); }
+
+            function renderTodos() {
+                todoList.innerHTML = '';
+                todos.forEach((todo, index) => {
+                    const todoElement = document.createElement('li');
+                    todoElement.style = `
+                        background: #252525; border: 1px solid ${todo.completed ? 'rgba(0, 188, 212, 0.3)' : 'var(--primary-color)'}; 
+                        padding: 10px 15px; border-radius: 5px; margin-bottom: 10px; display: flex; 
+                        justify-content: space-between; align-items: center; 
+                        text-decoration: ${todo.completed ? 'line-through' : 'none'}; 
+                        color: ${todo.completed ? '#777' : 'var(--text-color)'};
+                        font-family: 'Changa', sans-serif;
+                    `;
+                    todoElement.innerHTML = `
+                        <div>
+                            <input type="checkbox" data-index="${index}" ${todo.completed ? 'checked' : ''} style="margin-left: 15px; width: 18px; height: 18px;">
+                            <span>${todo.text}</span>
+                        </div>
+                        <button class="delete-todo-btn app-button" data-index="${index}" style="background: none; border: none; color: var(--danger-color); cursor: pointer;"><i class="fas fa-trash"></i></button>
+                    `;
+                    todoList.appendChild(todoElement);
+                });
+
+                document.querySelectorAll('li input[type="checkbox"]').forEach(box => {
+                    box.addEventListener('change', (e) => toggleTodo(e.target.dataset.index));
+                });
+                document.querySelectorAll('.delete-todo-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => deleteTodo(e.currentTarget.dataset.index));
+                });
+            }
+            
+            function loadTodos() { renderTodos(); }
+
+            addTodoBtn.addEventListener('click', () => {
+                const text = todoInput.value.trim();
+                if (text) {
+                    todos.push({ text: text, completed: false });
+                    todoInput.value = '';
+                    saveTodos();
+                    renderTodos();
+                }
+            });
+            
+            function toggleTodo(index) {
+                todos[index].completed = !todos[index].completed;
+                saveTodos();
+                renderTodos();
+            }
+
+            function deleteTodo(index) {
+                todos.splice(index, 1);
+                saveTodos();
+                renderTodos();
+            }
+
+            clearCompletedBtn.addEventListener('click', () => {
+                todos = todos.filter(todo => !todo.completed);
+                saveTodos();
+                renderTodos();
+            });
+
+
+            // --- 10. نظام جدول المذاكرة الديناميكي (كما في التعديل السابق) ---
+            const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+            const periods = ['الفترة 1', 'الفترة 2', 'الفترة 3', 'الفترة 4'];
+            const tableBody = document.querySelector('#study-schedule-table tbody');
+            
+            let schedule = JSON.parse(localStorage.getItem('studySchedule')) || {};
+
+            function initializeSchedule() {
+                let needsUpdate = false;
+                days.forEach(day => {
+                    periods.forEach(period => {
+                        const key = `${day}_${period}`;
+                        if (schedule[key] === undefined) {
+                            schedule[key] = '-';
+                            needsUpdate = true;
+                        }
+                    });
+                });
+                if (needsUpdate) saveSchedule();
+            }
+            initializeSchedule();
+
+            function saveSchedule() {
+                localStorage.setItem('studySchedule', JSON.stringify(schedule));
+            }
+            
+            function renderSchedule() {
+                tableBody.innerHTML = '';
+                
+                days.forEach(day => {
+                    const row = tableBody.insertRow();
+                    const dayCell = row.insertCell();
+                    dayCell.textContent = day;
+
+                    periods.forEach(period => {
+                        const cell = row.insertCell();
+                        const key = `${day}_${period}`;
+                        
+                        const content = schedule[key] && schedule[key].trim() !== '-' ? schedule[key] : '-';
+                        cell.textContent = content;
+                        cell.dataset.key = key;
+
+                        cell.addEventListener('click', (e) => {
+                            const currentContent = e.target.textContent.trim() === '-' ? '' : e.target.textContent;
+
+                            const newSubject = prompt(`أدخل المادة/المهمة لـ ${day} - ${period}:`, currentContent);
+                            
+                            if (newSubject !== null) {
+                                schedule[key] = newSubject.trim() || '-';
+                                saveSchedule();
+                                renderSchedule(); 
+                            }
+                        });
+                    });
+                });
+            }
+
+            // --- 11. الآلة الحاسبة الرياضية (كما في التعديل السابق) ---
+            const mathDisplay = document.getElementById('math-display');
+            const calcButtons = document.querySelectorAll('.calc-button');
+
+            let currentInput = '';
+            let currentResult = 0;
+
+            function updateCalculatorDisplay(value) {
+                mathDisplay.value = value.trim() === '' ? '0' : value;
+            }
+
+            calcButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const value = button.dataset.value;
+
+                    if (value === 'C') { 
+                        currentInput = '';
+                        currentResult = 0;
+                    } else if (value === '<') { 
+                        currentInput = currentInput.slice(0, -1);
+                    } else if (value === '=') { 
+                        try {
+                            // استخدام الدالة الجديدة لتقييم التعبيرات الرياضية بأمان
+                            currentResult = new Function('return ' + currentInput.replace(/×/g, '*').replace(/÷/g, '/'))();
+                            currentInput = String(currentResult);
+                        } catch (e) {
+                            currentInput = 'Error';
+                        }
+                    } else if (['+', '-', '*', '÷', '.'].includes(value)) {
+                        const lastChar = currentInput.slice(-1);
+                        if (!['+', '-', '*', '÷', '.'].includes(lastChar)) {
+                             currentInput += value;
+                        } else if (lastChar !== value && !['+', '-', '*', '÷'].includes(value)) {
+                             currentInput += value; 
+                        }
+                    } 
+                    else {
+                        currentInput += value;
+                    }
+
+                    updateCalculatorDisplay(currentInput);
+                });
+            });
+
+
+        });
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابداع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* ---------------------------------------------------------------------- */
+        /* 1. المتغيرات والألوان الأساسية (Themes) */
+        /* ---------------------------------------------------------------------- */
+        :root {
+            --primary-color: #007bff; /* أزرق أساسي */
+            --secondary-color: #ff6b6b; /* أحمر للتنبيهات والتركيز */
+            --background-color: #121212; /* خلفية داكنة جداً */
+            --card-background: #1e1e1e; /* خلفية الكروت والأقسام */
+            --text-color: #e0e0e0; /* لون النص الفاتح */
+            --highlight-color: #4CAF50; /* أخضر للإنجاز */
+            --danger-color: #e91e63; /* أحمر للحذف أو الإيقاف */
+            --border-color: #333; /* لون الحدود */
+            --matrix-color: #00ff41; /* لون الماتريكس الأخضر الأساسي */
+            --terminal-background: #111; /* خلفية التيرمنال */
+        }
+
+        /* الثيم الأخضر (Matrix Green Mode) */
+        body.green-mode {
+            --primary-color: #4CAF50; 
+            --secondary-color: #ffeb3b; 
+            --danger-color: #ff9800; 
+            --matrix-color: #00ff41; 
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 2. الأساسيات العامة والتخطيط (Global Styles & Layout) */
+        /* ---------------------------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Changa', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        header {
+            background: var(--card-background);
+            color: var(--primary-color);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* إخفاء الأقسام غير النشطة */
+        .hidden {
+            display: none !important;
+        }
+
+        /* زر التبديل بين الألوان */
+        #color-switcher-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--secondary-color);
+            color: var(--background-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, background 0.3s;
+        }
+        #color-switcher-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* 3. خلفية الماتريكس (Canvas) */
+        /* ---------------------------------------------------------------------- */
+        .matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.8;
+            transition: opacity 0.5s;
+        }
+        #matrix-tech-background {
+            position: absolute; /* داخل قسم البرمجة */
+            z-index: 1;
+        }
+
+
+        /* ---------------------------------------------------------------------- */
+        /* 4. كروت الأدوات والمواضيع (Cards & Grid) */
+        /* ---------------------------------------------------------------------- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 30px 0;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+            transition: height 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+        
+        .card:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            z-index: 2;
+            position: relative;
+        }
+        .card p {
+            font-size: 0.9rem;
+            color: #aaa;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* ألوان أيقونات الكروت */
+        .card[data-category="time"] i { color: #3f51b5; }
+        .card[data-category="tech"] i { color: var(--matrix-color); }
+        .card[data-category="math"] i { color: #f44336; }
+        .card[data-category="science"] i { color: #00bcd4; }
+        .card[data-category="languages"] i { color: #ff9800; }
+        .card[data-category="health"] i { color: #e91e63; }
+        .card[data-category="career"] i { color: #9c27b0; }
+        .card[data-category="social"] i { color: #ffc107; }
+        .card[data-category="islam"] i { color: #009688; }
+
+
+        /* ---------------------------------------------------------------------- */
+        /* 5. ستايل التطبيقات الداخلية (Terminal View, Timer, Calculator, ToDo) */
+        /* ---------------------------------------------------------------------- */
+
+        .app-view {
+            background: var(--terminal-background);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            min-height: 60vh;
+            border: 3px solid var(--primary-color);
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .app-view h2 {
+            border-bottom: 3px dashed var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-button {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            font-family: 'Changa', sans-serif;
+            margin-left: 10px;
+        }
+
+        .app-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .back-button {
+             background-color: var(--danger-color);
+        }
+        .back-button:hover {
+             background-color: #ff9800;
+        }
+
+        /* ------------------ Tips View Style ------------------ */
+        #terminal-title {
+            color: var(--matrix-color);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .importance-box {
+            background-color: #0c0c0c;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        .importance-box h4 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        .tips-output-container {
+            min-height: 150px;
+            background: #080808;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--matrix-color);
+        }
+
+        /* ------------------ Timer View Style ------------------ */
+        .timer-controls, .timer-display-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #timer-display {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 6rem;
+            color: var(--highlight-color);
+            text-shadow: 0 0 10px var(--highlight-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .timer-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .timer-input-group input {
+            padding: 10px;
+            border: 2px solid var(--primary-color);
+            background: #000;
+            color: var(--text-color);
+            border-radius: 5px;
+            width: 150px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .timer-input-group select {
+             padding: 10px;
+            border: 2px solid var(--primary-color);
+            background: #000;
+            color: var(--text-color);
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .alert-strip {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: var(--background-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            align-items: center;
+        }
+        .alert-strip p {
+            margin-left: 15px;
+            font-size: 1.1rem;
+        }
+        .alert-strip button {
+            background: var(--background-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ------------------ Calculator View Style ------------------ */
+        .calculator-container {
+            max-width: 350px;
+            margin: 0 auto;
+            background: var(--card-background);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        #math-display {
+            width: 100%;
+            height: 70px;
+            background: #000;
+            color: var(--matrix-color);
+            font-size: 2.5rem;
+            text-align: right;
+            padding: 10px;
+            border: none;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .calc-keys-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .calc-button {
+            padding: 20px 0;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: 'Changa', sans-serif;
+            background: #333;
+            color: var(--text-color);
+        }
+        .calc-button.operator {
+            background: var(--primary-color);
+            color: var(--background-color);
+        }
+        .calc-button.equal {
+            background: var(--secondary-color);
+            color: var(--background-color);
+        }
+        .calc-button:hover {
+            opacity: 0.8;
+        }
+
+        /* ------------------ ToDo View Style ------------------ */
+        .todo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #todo-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 2px solid var(--primary-color);
+            background: #000;
+            color: var(--text-color);
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-family: 'Changa', sans-serif;
+        }
+        #todo-list {
+            list-style: none;
+            padding: 0;
+        }
+        #todo-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #todo-list input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            accent-color: var(--highlight-color);
+        }
+        #todo-list label {
+            cursor: pointer;
+            transition: color 0.3s, text-decoration 0.3s;
+        }
+        #todo-list input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .todo-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* ------------------ Schedule View Style ------------------ */
+        #study-schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+            background: var(--card-background);
+        }
+        #study-schedule-table th, #study-schedule-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #study-schedule-table th {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            width: 15%;
+        }
+        #study-schedule-table td:hover {
+            background-color: #333;
+        }
+        #study-schedule-table tr:nth-child(even) {
+            background-color: #252525;
+        }
+        #schedule-view p {
+            margin-top: 15px;
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+
+        /* ------------------ Tech/Languages View Style ------------------ */
+        .sub-view-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .sub-view-grid .card {
+            padding: 20px;
+        }
+
+        /* ------------------ Sub-View Modal Style ------------------ */
+        #sub-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .sub-view-header {
+            width: 90%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--matrix-color);
+            padding-bottom: 10px;
+        }
+        #sub-view-content {
+            background: var(--terminal-background);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+            width: 90%;
+            max-width: 900px;
+            border: 2px solid var(--matrix-color);
+        }
+        .world-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .feature-box {
+            background: #252525;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            transition: background 0.3s;
+        }
+        .feature-box i {
+             color: var(--primary-color);
+             margin-left: 10px;
+        }
+        .feature-box a {
+            color: var(--highlight-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 5px;
+            transition: color 0.3s;
+        }
+        .feature-box a:hover {
+            color: var(--secondary-color);
+        }
+
+    </style>
+</head>
+<body>
+    <canvas id="matrix-background" class="matrix-canvas"></canvas>
+
+    <header>
+        <h1><i class="fas fa-microchip"></i>منصة ابداع للتفوق الدراسي والمهني</h1>
+        <p>بوابتك نحو التميز الدراسي والبرمجي</p>
+        <button id="color-switcher-btn" title="تبديل وضع الألوان">
+            <i class="fas fa-palette"></i>
+        </button>
+    </header>
+
+    <main>
+        
+        <section id="home-view">
+            <h2><i class="fas fa-tools"></i> أدوات البطل</h2>
+            <div class="grid-container">
+                <div class="card" data-tool="timer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>مؤقت التركيز (بومودورو)</h3>
+                    <p>للتحكم في وقت المذاكرة والراحة بذكاء.</p>
+                </div>
+                <div class="card" data-tool="math-calc">
+                    <i class="fas fa-calculator"></i>
+                    <h3>الآلة الحاسبة السريعة</h3>
+                    <p>لإجراء العمليات الحسابية بدون تشتيت.</p>
+                </div>
+                <div class="card" data-tool="todo">
+                    <i class="fas fa-list-check"></i>
+                    <h3>قائمة المهام اليومية</h3>
+                    <p>لتنظيم مهامك الدراسية وحفظها.</p>
+                </div>
+                <div class="card" data-tool="schedule">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>جدول المذاكرة</h3>
+                    <p>لتنظيم أسابيعك الدراسية القادمة.</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-book-open"></i> عوالم المعرفة والنصائح</h2>
+            <div class="grid-container">
+                <div class="card" data-category="tech">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>البرمجة والتكنولوجيا</h3>
+                    <p>دليلك لبدء مسيرتك في عالم الأكواد.</p>
+                </div>
+                <div class="card" data-category="time">
+                    <i class="fas fa-clock"></i>
+                    <h3>إدارة الوقت</h3>
+                    <p>نصائح ذهبية لزيادة إنتاجيتك.</p>
+                </div>
+                <div class="card" data-category="math">
+                    <i class="fas fa-square-root-alt"></i>
+                    <h3>الرياضيات والمنطق</h3>
+                    <p>مفاتيح حل المسائل المعقدة.</p>
+                </div>
+                <div class="card" data-category="science">
+                    <i class="fas fa-atom"></i>
+                    <h3>العلوم (فيزياء وكيمياء)</h3>
+                    <p>استكشف قوانين الكون من حولك.</p>
+                </div>
+                <div class="card" data-category="languages">
+                    <i class="fas fa-language"></i>
+                    <h3>اللغات العالمية</h3>
+                    <p>طرق احتراف لغة جديدة بسرعة.</p>
+                </div>
+                <div class="card" data-category="health">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>الصحة والتركيز</h3>
+                    <p>كيف تحافظ على جسمك وعقلك أثناء الدراسة.</p>
+                </div>
+                <div class="card" data-category="career">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>المهارات الوظيفية</h3>
+                    <p>تجهيزك لسوق العمل بعد التخرج.</p>
+                </div>
+                <div class="card" data-category="islam">
+                    <i class="fas fa-moon"></i>
+                    <h3>التربية الدينية</h3>
+                    <p>مبادئ وأسس النجاح الروحي.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timer-view" class="app-view hidden">
+            <h2>مؤقت التركيز <i class="fas fa-hourglass-start"></i> 
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <div class="timer-display-container">
+                <span id="timer-display">25:00</span>
+                <p>اضبط المؤقت لبدء جلسة تركيز جديدة.</p>
+            </div>
+            
+            <div class="timer-controls">
+                <div class="timer-input-group">
+                    <label for="timer-input">وقت الجلسة (دقيقة):</label>
+                    <input type="number" id="timer-input" value="25" min="1" max="99">
+                    <label for="alarm-selector">صوت المنبه:</label>
+                    <select id="alarm-selector">
+                        <option value="alarm-sound-1">منبه تقليدي</option>
+                        <option value="alarm-sound-2">صوت تكنولوجيا</option>
+                    </select>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button id="start-timer-btn" class="app-button" style="font-size: 1.2rem;">
+                        <i class="fas fa-play"></i> إبدأ التركيز
+                    </button>
+                    <button id="reset-timer-btn" class="app-button back-button" style="background-color: var(--secondary-color);">
+                        <i class="fas fa-undo"></i> إعادة ضبط
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="math-calc-view" class="app-view hidden">
+            <h2>الآلة الحاسبة <i class="fas fa-calculator"></i>
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <div class="calculator-container">
+                <input type="text" id="math-display" value="0" readonly>
+                <div class="calc-keys-grid">
+                    <button class="calc-button operator" data-value="C">C</button>
+                    <button class="calc-button operator" data-value="<"><i class="fas fa-backspace"></i></button>
+                    <button class="calc-button operator" data-value="÷">÷</button>
+                    <button class="calc-button operator" data-value="×">×</button>
+                    
+                    <button class="calc-button" data-value="7">7</button>
+                    <button class="calc-button" data-value="8">8</button>
+                    <button class="calc-button" data-value="9">9</button>
+                    <button class="calc-button operator" data-value="-">-</button>
+                    
+                    <button class="calc-button" data-value="4">4</button>
+                    <button class="calc-button" data-value="5">5</button>
+                    <button class="calc-button" data-value="6">6</button>
+                    <button class="calc-button operator" data-value="+">+</button>
+                    
+                    <button class="calc-button" data-value="1">1</button>
+                    <button class="calc-button" data-value="2">2</button>
+                    <button class="calc-button" data-value="3">3</button>
+                    <button class="calc-button equal" data-value="=" style="grid-row: span 2;">=</button>
+                    
+                    <button class="calc-button" data-value="0" style="grid-column: span 2;">0</button>
+                    <button class="calc-button" data-value=".">.</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="todo-view" class="app-view hidden">
+            <h2>قائمة المهام <i class="fas fa-list-ul"></i>
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <div class="todo-input-group">
+                <input type="text" id="todo-input" placeholder="أدخل مهمة جديدة..." maxlength="80">
+                <button id="add-todo-btn" class="app-button">
+                    <i class="fas fa-plus"></i> إضافة
+                </button>
+            </div>
+            
+            <ul id="todo-list">
+                </ul>
+
+            <div class="todo-footer">
+                 <button id="clear-completed-btn" class="app-button back-button" style="background-color: #ff9800;">
+                    <i class="fas fa-trash-can"></i> مسح المنجز
+                </button>
+                <p style="font-size: 0.9rem; color: #888;">المهام محفوظة تلقائياً في المتصفح.</p>
+            </div>
+        </section>
+
+        <section id="schedule-view" class="app-view hidden">
+            <h2>جدول المذاكرة <i class="fas fa-calendar-alt"></i>
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <table id="study-schedule-table">
+                <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الفترة 1</th>
+                        <th>الفترة 2</th>
+                        <th>الفترة 3</th>
+                        <th>الفترة 4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <p><strong>تنبيه:</strong> اضغط على أي خانة لتعديل المادة. التعديلات يتم حفظها تلقائياً.</p>
+        </section>
+
+        <section id="tech-view" class="app-view hidden" style="position: relative;">
+             <canvas id="matrix-tech-background" class="matrix-canvas" style="opacity: 0.1;"></canvas>
+            <h2 style="position: relative; z-index: 5;">عوالم البرمجة <i class="fas fa-globe"></i>
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <div class="sub-view-grid" style="position: relative; z-index: 5;">
+                <div class="card open-sub-view" data-sub-category="frontend">
+                    <i class="fas fa-code"></i>
+                    <h3>واجهة أمامية (Front-End)</h3>
+                    <p>كل ما يراه المستخدم. (HTML, CSS, JS)</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="backend">
+                    <i class="fas fa-server"></i>
+                    <h3>واجهة خلفية (Back-End)</h3>
+                    <p>العقل المدبر للموقع. (Python, Node.js)</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="data-science">
+                    <i class="fas fa-database"></i>
+                    <h3>علم البيانات (Data Science)</h3>
+                    <p>تحليل البيانات والذكاء الاصطناعي (AI).</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="mobile">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>تطوير تطبيقات الموبايل</h3>
+                    <p>بناء تطبيقات الأندرويد والـ iOS.</p>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--matrix-color); font-size: 1.1rem; position: relative; z-index: 5;">
+                <i class="fas fa-info-circle"></i> اضغط على أي عالم لمعرفة مسارات التعلم.
+            </p>
+        </section>
+        
+        <section id="languages-view" class="app-view hidden">
+            <h2>احتراف اللغات <i class="fas fa-language"></i>
+                <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+             <p style="text-align: center; margin-bottom: 20px;">
+                اضغط على أي لغة لمعرفة أفضل طرق ومصادر الدراسة.
+            </p>
+            <div class="sub-view-grid">
+                <div class="card open-sub-view" data-sub-category="english">
+                    <i class="fas fa-flag-usa"></i>
+                    <h3>اللغة الإنجليزية</h3>
+                    <p>المفتاح الأول لأي نجاح مهني.</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="french">
+                    <i class="fas fa-flag-checkered"></i>
+                    <h3>اللغة الفرنسية</h3>
+                    <p>لغة الثقافة والفنون.</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="german">
+                    <i class="fas fa-flag"></i>
+                    <h3>اللغة الألمانية</h3>
+                    <p>لغة الصناعة والهندسة.</p>
+                </div>
+                 <div class="card open-sub-view" data-sub-category="chinese">
+                    <i class="fas fa-hand-peace"></i>
+                    <h3>اللغة الصينية (الماندرين)</h3>
+                    <p>لغة المستقبل التجاري العالمي.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips-view" class="app-view hidden">
+            <h2 id="terminal-title">App: Tips_default.exe <i class="fas fa-terminal"></i>
+                 <button class="app-button back-button" data-target="home-view">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+            </h2>
+            <div id="importance-container">
+                </div>
+
+            <h3>> نصيحة اليوم <i class="fas fa-lightbulb"></i></h3>
+            <div class="tips-output-container">
+                <div id="tips-container">
+                    </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <button id="next-tip-button" class="app-button" style="background-color: var(--matrix-color); color: var(--background-color);">
+                    <i class="fas fa-chevron-left"></i> النصيحة التالية
+                </button>
+            </div>
+        </section>
+
+    </main>
+    
+    <section id="sub-view" class="hidden">
+        <div class="sub-view-header">
+            <h3 id="sub-view-title" class="title-animation"></h3>
+            <button id="close-sub-view-btn" class="app-button back-button" data-parent="home-view" style="background-color: var(--secondary-color);">
+                <i class="fas fa-times-circle"></i> إغلاق
+            </button>
+        </div>
+        <div id="sub-view-content">
+            <div id="sub-view-importance" class="importance-box"></div>
+            </div>
+    </section>
+    
+    <div id="running-timer-alert" class="alert-strip hidden">
+        <p>مؤقت التركيز يعمل: <span id="alert-display">00:00</span></p>
+        <button onclick="document.getElementById('running-timer-alert').classList.add('hidden')">
+            <i class="fas fa-eye-slash"></i> إخفاء التنبيه
+        </button>
+    </div>
+    
+    <audio id="alarm-sound-1" src="sounds/alarm1.mp3" preload="auto"></audio> 
+    <audio id="alarm-sound-2" src="sounds/alarm2.mp3" preload="auto"></audio> 
+    
+    <script>
+        // ----------------------------------------------------------------------
+        // 1. البيانات الأساسية والنصائح (Tips Data)
+        // ----------------------------------------------------------------------
+    
+        const TIPS_DATA = {
+            time: {
+                title: "إدارة الوقت: فن السرعة والتركيز",
+                importance: "التحكم في الوقت هو **القوة العظمى** للطالب البطل. بدون إدارة وقت فعالة، يصبح النضال عبثًا.",
+                tips: [
+                    "خصص وقتًا محددًا لدراسة كل مادة، لا تترك الأمر مفتوحًا.",
+                    "استخدم **قاعدة الـ 5 دقائق**: لو مهمة هتاخد أقل من 5 دقايق، اعملها فوراً.",
+                    "تقنية **بومودورو** (25 دقيقة تركيز، 5 دقائق راحة) هي سلاحك السري.",
+                    "ابدأ بأصعب مهمة في يومك لتجنب التسويف (Eat the Frog).",
+                    "راجع جدولك كل ليلة قبل النوم لليوم التالي، الاستعداد مفتاح النصر."
+                ]
+            },
+            tech: {
+                title: "عالم البرمجة: بناء المستقبل",
+                importance: "البرمجة هي **لغة العصر** وبناء العوالم الرقمية. إتقانها يفتح لك الأبواب لأي وظيفة تقريباً.",
+                tips: [
+                    "لا تحفظ الكود، **افهم المنطق**. الممارسة أهم من قراءة الكتب.",
+                    "ابدأ بمشروع صغير واحد بدل محاولة تعلم 5 لغات برمجة في نفس الوقت.",
+                    "استخدم منصات مثل **GitHub** لعرض عملك، ده الـCV بتاعك.",
+                    "حل مشكلة واحدة صغيرة كل يوم بدل محاولة حل مشكلة ضخمة مرة واحدة."
+                ]
+            },
+            math: {
+                title: "الرياضيات: لغة الكون والمنطق",
+                importance: "الرياضيات تبني **التفكير النقدي والمنطقي**. هي أساس كل العلوم والهندسة والبرمجة.",
+                tips: [
+                    "حل المسائل **بخطوات واضحة**، مش مهم النتيجة قد ما مهم الطريقة.",
+                    "لا تذاكر الرياضيات بالقراءة فقط، لازم **تحل بيدك**.",
+                    "ابحث عن تطبيقات الرياضيات في الحياة، ده بيخلي المادة ممتعة ومفهومة أكتر.",
+                    "راجع المفاهيم الأساسية قبل ما تبدأ في فصل جديد. دايماً ابني على أساس قوي."
+                ]
+            },
+            science: {
+                title: "العلوم: استكشاف العالم",
+                importance: "العلوم (كيمياء، فيزياء، أحياء) تعلمك كيف **تلاحظ وتحلل** العالم من حولك. هي أساس التطور والابتكار.",
+                tips: [
+                    "استخدم **الخرائط الذهنية** لربط المفاهيم المعقدة ببعضها.",
+                    "قم بتجارب بسيطة في المنزل (بأمان) لترى النظرية تتحول إلى حقيقة.",
+                    "لا تكتفِ بحفظ التعريفات، بل افهم **السبب والنتيجة** لكل ظاهرة.",
+                    "شاهد أفلام وثائقية وقنوات علمية على يوتيوب لتوسيع مداركك."
+                ]
+            },
+            social: {
+                title: "الدراسات والتاريخ: دروس من الماضي",
+                importance: "فهم التاريخ والدراسات الاجتماعية يساعدك على **تحليل الحاضر والتنبؤ بالمستقبل**، كما يزيد من وعيك السياسي والاجتماعي.",
+                tips: [
+                    "اربط الأحداث التاريخية ببعضها في **سلاسل زمنية** لتذكرها بسهولة.",
+                    "استخدم القصص والروايات لتذكر الشخصيات والمواقع بدلاً من التواريخ المجردة.",
+                    "ناقش مع زملائك أو أستاذك حول الأحداث لتثبيت المعلومات والآراء المختلفة.",
+                    "تخيل نفسك مكان صناع القرار في تلك الفترة وحلل دوافعهم."
+                ]
+            },
+            islam: {
+                title: "الدين الإسلامي: بناء الروح والخلق",
+                importance: "الدين هو **الركيزة الأساسية** لبناء الشخصية والخلق القويم، وهو أساس النجاح في الدارين.",
+                tips: [
+                    "اجعل فهم القرآن الكريم والسنة النبوية هدفاً يومياً، ولو صفحة واحدة.",
+                    "استخدم الخرائط المفاهيمية لربط الأحكام الفقهية وتسهيل حفظها.",
+                    "طبق ما تتعلمه في حياتك اليومية، فالعلم بلا عمل ثمرة بلا نفع.",
+                    "تعلم السيرة النبوية كقصة مشوقة لتأخذ منها العبر والدروس التربوية."
+                ]
+            },
+            health: {
+                title: "الصحة النفسية: أساس النضال",
+                importance: "صحتك النفسية هي **وقودك الأهم**. إهمالها سيؤدي إلى احتراق دراسي كامل.",
+                tips: [
+                    "خصص وقتاً يومياً للأنشطة اللي بتحبها بعيداً عن الدراسة لـ**إعادة شحن طاقتك**.",
+                    "النوم الكافي (7-9 ساعات) ليس رفاهية، بل هو أساس للذاكرة والتركيز.",
+                    "تحدث مع صديق أو مستشار عن ضغوطك، لا تكتمها في داخلك.",
+                    "مارس التأمل أو تمارين التنفس لمدة 10 دقائق يومياً لتقليل التوتر."
+                ]
+            },
+            career: {
+                title: "المهارات الوظيفية: تجهيزك للمستقبل",
+                importance: "الشهادة وحدها لا تكفي. المهارات الوظيفية هي ما يجعلك **مطلوباً في سوق العمل** وقادراً على التنافس.",
+                tips: [
+                    "ابحث عن **دورات تدريبية** على الإنترنت في مجال عملك المستقبلي (زي Coursera).",
+                    "تدرب على كتابة سيرة ذاتية (CV) احترافية ومقابلة عمل (Interview).",
+                    "ابني شبكة علاقات (Networking) مع الخبراء في مجالك.",
+                    "تعلم مهارة حل المشكلات والتفكير الإبداعي، فهي الأهم لأي وظيفة."
+                ]
+            },
+            softskills: {
+                title: "التطوير الذاتي: صقل الشخصية",
+                importance: "مهاراتك الشخصية هي **مفتاح نجاحك الاجتماعي والقيادي**. كل بطل يحتاج إلى مهارات تواصل قوية.",
+                tips: [
+                    "تدرب على فن **الاستماع الفعال**، لا تقاطع المتحدث.",
+                    "سجل فيديوهات لنفسك وأنت تلقي عرضاً تقديمياً لتقييم لغة جسدك ونبرة صوتك.",
+                    "تعلم كيف تعطي وتتلقى النقد البناء.",
+                    "اقرأ في مجالات غير دراستك لتوسيع ثقافتك العامة."
+                ]
+            },
+            finance: {
+                title: "الإدارة المالية: بطل المال",
+                importance: "**الوعي المالي** يجنبك المشاكل المستقبلية ويساعدك في التخطيط لاستثماراتك التعليمية والوظيفية.",
+                tips: [
+                    "سجل كل مصروفاتك لمدة شهر لتعرف أين يذهب مالك.",
+                    "خصص جزءاً صغيراً من مصروفك الشهري للادخار (حتى لو كان مبلغاً بسيطاً).",
+                    "تعلم الفرق بين **الأصول والخصوم** (Assets vs Liabilities).",
+                    "تجنب شراء الأشياء التي لا تحتاجها، وركز على الاستثمار في تطوير مهاراتك."
+                ]
+            },
+            languages: {
+                title: "اللغات: مفتاح العوالم",
+                importance: "إتقان اللغات الأجنبية هو **تذكرة عبور** للثقافات والفرص التعليمية والوظيفية حول العالم.",
+                tips: [
+                    "ادمج اللغة الجديدة في حياتك اليومية: غيّر لغة موبايلك أو الكمبيوتر.",
+                    "شاهد أفلام ومسلسلات باللغة الهدف مع الترجمة، ثم بدونها.",
+                    "استخدم تطبيقات تعلم اللغة (مثل Duolingo) كمراجعة يومية سريعة.",
+                    "ابحث عن شريك لغوي (Language Partner) للمحادثة الأسبوعية."
+                ]
+            }
+        };
+        
+        // قاعدة بيانات المحتوى الفرعي (Tech/Languages)
+        const SUB_VIEW_DATA = {
+            // بيانات عالم البرمجة
+            frontend: {
+                title: "عالم الواجهة الأمامية (Front-End)",
+                importance: "هو الجانب المرئي من أي موقع أو تطبيق. تعلمه يعني أنك تصنع **التجربة الكاملة** للمستخدم.",
+                features: [
+                    { name: "HTML5 & CSS3 الأساسيات", desc: "بناء هيكل الصفحة وتصميمها الجذاب.", icon: "fas fa-html5", link: "https://www.w3schools.com/html/" },
+                    { name: "JavaScript التفاعلية", desc: "إضافة الحياة والحركة والتفاعل للموقع.", icon: "fab fa-js", link: "https://javascript.info/" },
+                    // 🚀🚀🚀 تم إضافة رابط Visual Studio Code هنا 🚀🚀🚀
+                    { name: "بيئة العمل: Visual Studio Code", desc: "أفضل محرر أكواد مجاني وخفيف للبرمجة.", icon: "fas fa-laptop-code", link: "https://code.visualstudio.com/download" }
+                ]
+            },
+            backend: {
+                title: "عالم الواجهة الخلفية (Back-End)",
+                importance: "هو **العقل المدبر** وراء الكواليس. يتولى إدارة قواعد البيانات والمنطق والأمان.",
+                features: [
+                    { name: "Python / Django", desc: "برمجة منطق الخادم وبناء واجهات الـAPI.", icon: "fab fa-python", link: "https://docs.djangoproject.com/en/5.0/" },
+                    { name: "SQL & Databases", desc: "إدارة وتخزين البيانات بشكل منظم وآمن.", icon: "fas fa-database", link: "https://www.postgresql.org/" },
+                    { name: "Node.js / Express", desc: "بيئة عمل لبناء تطبيقات سريعة وقابلة للتوسع باستخدام JavaScript.", icon: "fab fa-node-js", link: "https://expressjs.com/" }
+                ]
+            },
+            'data-science': {
+                title: "علم البيانات والذكاء الاصطناعي",
+                importance: "هذا المجال هو **الذهب الجديد**. تعلمه يجعلك قادراً على تحليل الكم الهائل من البيانات واستخلاص الرؤى.",
+                features: [
+                    { name: "أساسيات الإحصاء والجبر الخطي", desc: "فهم المبادئ الرياضية التي يقوم عليها المجال.", icon: "fas fa-chart-line", link: "https://www.khanacademy.org/math/statistics-probability" },
+                    { name: "Python و مكتبات Pandas/Numpy", desc: "الأدوات الأساسية لمعالجة وتحليل البيانات.", icon: "fab fa-python", link: "https://pandas.pydata.org/" },
+                    { name: "Machine Learning (التعلم الآلي)", desc: "بناء نماذج تتنبأ وتتعلم من البيانات (TensorFlow/PyTorch).", icon: "fas fa-brain", link: "https://www.tensorflow.org/" }
+                ]
+            },
+            mobile: {
+                title: "تطوير تطبيقات الموبايل",
+                importance: "معظم تفاعلات العالم تتم عبر الموبايل. هذا المجال هو **المفتاح لحلول المستخدمين** اليومية.",
+                features: [
+                    { name: "Flutter/Dart (الأكثر طلباً)", desc: "بناء تطبيقات iOS و Android من كود واحد (Cross-Platform).", icon: "fas fa-mobile-alt", link: "https://flutter.dev/" },
+                    { name: "Kotlin للأندرويد", desc: "اللغة الرسمية لتطبيقات أندرويد الأصلية (Native).", icon: "fas fa-android", link: "https://kotlinlang.org/" },
+                    { name: "Swift للـ iOS", desc: "اللغة الحديثة لتطبيقات أجهزة Apple الأصلية.", icon: "fab fa-apple", link: "https://www.swift.org/" }
+                ]
+            },
+            // بيانات اللغات
+            english: {
+                title: "اللغة الإنجليزية",
+                importance: "هي **اللغة العالمية** للدراسة، البحث، والعمل. إتقانها ضرورة للنجاح الأكاديمي والوظيفي.",
+                features: [
+                    { name: "قواعد Grammar متقدمة", desc: "إتقان الكتابة الرسمية والأكاديمية.", icon: "fas fa-graduation-cap", link: "https://www.grammarly.com/" },
+                    { name: "الـ Vocabulary (المفردات)", desc: "زيادة الحصيلة اللغوية عبر القراءة اليومية.", icon: "fas fa-book", link: "https://www.oxfordlearnersdictionaries.com/" },
+                    { name: "الـ Speaking (المحادثة)", desc: "التحدث مع متحدثين أصليين عبر منصات تبادل اللغات.", icon: "fas fa-comments", link: "https://www.italki.com/" }
+                ]
+            },
+            french: {
+                title: "اللغة الفرنسية",
+                importance: "لغة الثقافة، الفن، والدبلوماسية. فرصة للوصول لجامعات أوروبية مرموقة.",
+                features: [
+                    { name: "ابدأ بمستوى A1/A2", desc: "تعلم الأساسيات اللفظية والمكتوبة (Duolingo/Babbel).", icon: "fas fa-flag", link: "https://www.duolingo.com/course/fr/en/Learn-French" },
+                    { name: "الـ Conjugaison (تصريف الأفعال)", desc: "أهم جزء في القواعد الفرنسية، يحتاج لممارسة.", icon: "fas fa-cogs", link: "https://www.bescherelle.com/" },
+                    { name: "الـ Immersion (الانغماس)", desc: "شاهد أفلام ومسلسلات فرنسية بدون ترجمة.", icon: "fas fa-film", link: "https://tv5monde.com/en/learn-french" }
+                ]
+            },
+            german: {
+                title: "اللغة الألمانية",
+                importance: "لغة الصناعة، الهندسة، والفلسفة. أساس لدراسة التخصصات الهندسية في ألمانيا.",
+                features: [
+                    { name: "فهم الـ Cases (حالات الاسم)", desc: "الميزة الأصعب في الألمانية، يجب إتقانها مبكراً.", icon: "fas fa-sitemap", link: "https://www.dw.com/en/learn-german/s-58" },
+                    { name: "الـ Articles (أدوات التعريف)", desc: "تعلم الـ (Der, Die, Das) لكل اسم جديد.", icon: "fas fa-tag", link: "https://www.deutschland.de/en/learn-german" },
+                    { name: "تعلم المفردات التقنية", desc: "ركز على مفردات الهندسة أو الطب حسب تخصصك المستقبلي.", icon: "fas fa-wrench", link: "https://dict.leo.org/german-english/" }
+                ]
+            },
+            chinese: {
+                title: "اللغة الصينية (الماندرين)",
+                importance: "لغة الاقتصاد العالمي المستقبلي. فرصة وظيفية ضخمة في التجارة والأعمال.",
+                features: [
+                    { name: "نظام الـ Pinyin", desc: "استخدم نظام الحروف اللاتينية كنقطة بداية للنطق.", icon: "fas fa-keyboard", link: "https://pinyin.info/" },
+                    { name: "الـ Tones (النغمات)", desc: "إتقان النغمات الأربعة أساسي لفهم اللغة.", icon: "fas fa-music", link: "https://www.chinesepod.com/tools/pronunciation/tones" },
+                    { name: "تعلم كتابة الـ HSK (المستويات)", desc: "ابدأ بحفظ الأحرف الأكثر شيوعاً (HSK 1, 2).", icon: "fas fa-pencil-alt", link: "https://www.hsk-store.com/" }
+                ]
+            }
+        };
+
+    
+        // ----------------------------------------------------------------------
+        // 2. إدارة العرض والتنقل بين الأقسام
+        // ----------------------------------------------------------------------
+    
+        const sections = document.querySelectorAll('main > section');
+        const tipsView = document.getElementById('tips-view');
+        const subView = document.getElementById('sub-view');
+    
+        // لربط العناصر بالبيانات الخاصة بها (Tips/Importance)
+        function populateTipsView(categoryKey) {
+            const data = TIPS_DATA[categoryKey];
+            const terminalTitle = document.getElementById('terminal-title');
+            const importanceContainer = document.getElementById('importance-container');
+            const tipsContainer = document.getElementById('tips-container');
+            
+            if (!data) return;
+    
+            // تحديث العنوان
+            terminalTitle.textContent = `App: Tips_${categoryKey}.exe`;
+    
+            // تحديث صندوق الأهمية
+            importanceContainer.innerHTML = `
+                <div class="importance-box">
+                    <h4>لماذا ${data.title.split(':')[0]}؟</h4>
+                    <p>${data.importance}</p>
+                </div>
+            `;
+    
+            // تحديث النصائح وعرض أول نصيحة
+            let currentTipIndex = 0;
+            
+            function displayCurrentTip() {
+                const tip = data.tips[currentTipIndex];
+                tipsContainer.innerHTML = `
+                    <p style="color: var(--text-color); font-size: 1.4rem; font-family: 'Changa', sans-serif;">
+                        <span style="color: var(--secondary-color); font-size: 1.8rem; margin-left: 10px;">></span> ${tip}
+                    </p>
+                `;
+                // شغل صوت التنبيه لو متاح
+                 try { document.getElementById('alarm-sound-2').play(); } catch(e) {}
+                currentTipIndex = (currentTipIndex + 1) % data.tips.length; // الدوران على النصائح
+            }
+    
+            displayCurrentTip();
+            document.getElementById('next-tip-button').onclick = displayCurrentTip;
+        }
+    
+        // إدارة التنقل والإظهار
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                const tool = this.dataset.tool;
+                const category = this.dataset.category;
+    
+                // إخفاء كل الـSections أولاً
+                sections.forEach(s => s.classList.add('hidden'));
+    
+                if (tool === 'timer') {
+                    document.getElementById('timer-view').classList.remove('hidden');
+                } else if (tool === 'math-calc') {
+                    document.getElementById('math-calc-view').classList.remove('hidden');
+                } else if (tool === 'todo') {
+                    document.getElementById('todo-view').classList.remove('hidden');
+                    loadToDoList(); // تحميل المهام من الذاكرة
+                } else if (tool === 'schedule') {
+                    document.getElementById('schedule-view').classList.remove('hidden');
+                    initializeSchedule(); // تهيئة الجدول
+                } else if (category === 'tech') {
+                    document.getElementById('tech-view').classList.remove('hidden');
+                    startMatrixEffect('matrix-tech-background'); // تشغيل خلفية الماتريكس
+                } else if (category === 'languages') {
+                    document.getElementById('languages-view').classList.remove('hidden');
+                } else if (category) {
+                    // فتح قسم النصائح
+                    populateTipsView(category);
+                    tipsView.classList.remove('hidden');
+                }
+            });
+        });
+    
+        // زر الرجوع (Back Button)
+        document.querySelectorAll('.back-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.dataset.target;
+                sections.forEach(s => s.classList.add('hidden'));
+                document.getElementById(targetId).classList.remove('hidden');
+                stopMatrixEffect(); // إيقاف تأثير الماتريكس عند العودة من الأقسام الفرعية
+            });
+        });
+    
+        // ----------------------------------------------------------------------
+        // 3. مؤقت التركيز (Timer Tool)
+        // ----------------------------------------------------------------------
+    
+        let timerInterval;
+        let timeRemaining = 0;
+        let isTimerRunning = false;
+        const timerDisplay = document.getElementById('timer-display');
+        const timerInput = document.getElementById('timer-input');
+        const startTimerBtn = document.getElementById('start-timer-btn');
+        const alertDisplay = document.getElementById('alert-display');
+        const runningTimerAlert = document.getElementById('running-timer-alert');
+    
+        // تحديث العرض
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            timerDisplay.textContent = display;
+            alertDisplay.textContent = display;
+    
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                startTimerBtn.textContent = 'إبدأ التركيز';
+                runningTimerAlert.classList.add('hidden');
+                // تشغيل المنبه
+                try {
+                    document.getElementById(document.getElementById('alarm-selector').value).play(); 
+                } catch(e) {}
+    
+                // عرض رسالة اكتمال
+                timerDisplay.textContent = 'انتهت فترة التركيز! خذ استراحة.';
+                setTimeout(() => {
+                    const minutes = parseInt(timerInput.value) || 25;
+                    timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:00`;
+                }, 5000); 
+            }
+        }
+    
+        // بدء/إيقاف المؤقت
+        startTimerBtn.addEventListener('click', () => {
+            if (isTimerRunning) {
+                // إيقاف مؤقت
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                startTimerBtn.innerHTML = '<i class="fas fa-pause"></i> استئناف';
+                runningTimerAlert.classList.add('hidden');
+            } else {
+                // بدء/استئناف
+                if (timeRemaining === 0) {
+                    // إعداد الوقت لأول مرة
+                    const minutes = parseInt(timerInput.value) || 25;
+                    timeRemaining = minutes * 60;
+                    updateTimerDisplay();
+                }
+    
+                isTimerRunning = true;
+                startTimerBtn.innerHTML = '<i class="fas fa-pause"></i> إيقاف مؤقت';
+                runningTimerAlert.classList.remove('hidden');
+    
+                timerInterval = setInterval(() => {
+                    timeRemaining--;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        });
+        
+        // تحديث العرض الأولي للمؤقت
+        timerInput.addEventListener('input', () => {
+             if (!isTimerRunning) {
+                const minutes = parseInt(timerInput.value) || 25;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:00`;
+             }
+        });
+    
+        // إعادة الضبط
+        document.getElementById('reset-timer-btn').addEventListener('click', () => {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timeRemaining = 0;
+            startTimerBtn.innerHTML = '<i class="fas fa-play"></i> إبدأ التركيز';
+            runningTimerAlert.classList.add('hidden');
+            const minutes = parseInt(timerInput.value) || 25;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:00`;
+        });
+    
+        // ----------------------------------------------------------------------
+        // 4. الآلة الحاسبة (Math Calculator)
+        // ----------------------------------------------------------------------
+    
+        const mathDisplay = document.getElementById('math-display');
+        const calcKeysGrid = document.querySelector('.calc-keys-grid');
+    
+        calcKeysGrid.addEventListener('click', (event) => {
+            const target = event.target;
+            if (!target.classList.contains('calc-button')) return;
+    
+            const value = target.dataset.value;
+            let currentValue = mathDisplay.value;
+    
+            if (value === 'C') {
+                mathDisplay.value = '0';
+            } else if (value === '<') {
+                if (currentValue === 'Error' || currentValue === '0') return;
+                mathDisplay.value = currentValue.length > 1 ? currentValue.slice(0, -1) : '0';
+            } else if (value === '=') {
+                try {
+                    // استبدال رموز العمليات لـ JS
+                    const expression = currentValue.replace(/×/g, '*').replace(/÷/g, '/');
+                    const result = eval(expression);
+                    if (!isFinite(result)) {
+                         mathDisplay.value = 'Error';
+                    } else {
+                         // تقييد عدد الأرقام العشرية
+                         const resultString = result.toString();
+                         mathDisplay.value = resultString.includes('.') && resultString.length > 15 ? result.toFixed(8) : resultString;
+                    }
+                } catch {
+                    mathDisplay.value = 'Error';
+                }
+            } else {
+                if (currentValue === '0' && value !== '.') {
+                    mathDisplay.value = value;
+                } else if (currentValue === 'Error') {
+                     mathDisplay.value = value;
+                } else {
+                    const lastChar = currentValue.slice(-1);
+                    const operators = ['+', '-', '×', '÷', '.'];
+                    // منع تكرار علامات العمليات (و النقطة)
+                    if (operators.includes(value) && operators.includes(lastChar)) {
+                        mathDisplay.value = currentValue.slice(0, -1) + value;
+                    } else {
+                        mathDisplay.value += value;
+                    }
+                }
+            }
+        });
+        
+        // ----------------------------------------------------------------------
+        // 5. قائمة المهام (ToDo List)
+        // ----------------------------------------------------------------------
+    
+        const todoInput = document.getElementById('todo-input');
+        const todoList = document.getElementById('todo-list');
+        const addTodoBtn = document.getElementById('add-todo-btn');
+        const clearCompletedBtn = document.getElementById('clear-completed-btn');
+    
+        // تحميل المهام من الذاكرة المحلية
+        function getTodos() {
+            const todos = localStorage.getItem('school-todos');
+            return todos ? JSON.parse(todos) : [];
+        }
+    
+        // حفظ المهام في الذاكرة المحلية
+        function saveTodos(todos) {
+            localStorage.setItem('school-todos', JSON.stringify(todos));
+        }
+    
+        // عرض المهام
+        function renderToDoList() {
+            todoList.innerHTML = ''; 
+            const todos = getTodos();
+    
+            todos.forEach((todo, index) => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <div style="display: flex; align-items: center; flex-grow: 1;">
+                        <input type="checkbox" id="todo-${index}" ${todo.completed ? 'checked' : ''} data-index="${index}">
+                        <label for="todo-${index}" style="text-decoration: ${todo.completed ? 'line-through' : 'none'}; color: ${todo.completed ? '#888' : 'var(--text-color)'};">
+                            ${todo.text}
+                        </label>
+                    </div>
+                    <button class="app-button delete-todo-btn" data-index="${index}" style="padding: 5px 10px; font-size: 0.9rem; margin: 0; background-color: var(--danger-color); color: #fff; border: none;">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                `;
+                todoList.appendChild(listItem);
+            });
+        }
+    
+        // إضافة مهمة
+        function addTodo() {
+            const text = todoInput.value.trim();
+            if (text) {
+                const todos = getTodos();
+                todos.push({ text: text, completed: false });
+                saveTodos(todos);
+                renderToDoList();
+                todoInput.value = '';
+            }
+        }
+        addTodoBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTodo();
+            }
+        });
+    
+        // تمييز/إلغاء تمييز وحذف المهام
+        todoList.addEventListener('click', (e) => {
+            if (e.target.type === 'checkbox') {
+                const index = e.target.dataset.index;
+                const todos = getTodos();
+                todos[index].completed = e.target.checked;
+                saveTodos(todos);
+                renderToDoList(); 
+            } else if (e.target.classList.contains('delete-todo-btn') || e.target.closest('.delete-todo-btn')) {
+                const btn = e.target.closest('.delete-todo-btn');
+                const index = btn.dataset.index;
+                let todos = getTodos();
+                todos.splice(index, 1); 
+                saveTodos(todos);
+                renderToDoList();
+            }
+        });
+    
+        // حذف المهام المكتملة
+        clearCompletedBtn.addEventListener('click', () => {
+            let todos = getTodos();
+            todos = todos.filter(todo => !todo.completed);
+            saveTodos(todos);
+            renderToDoList();
+        });
+    
+        function loadToDoList() {
+            renderToDoList();
+        }
+    
+        // ----------------------------------------------------------------------
+        // 6. جدول المذاكرة الديناميكي (Schedule Grid)
+        // ----------------------------------------------------------------------
+        
+        const SCHEDULE_DAYS = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+        const SCHEDULE_TIMES = ["الفترة 1", "الفترة 2", "الفترة 3", "الفترة 4"];
+        const scheduleTableBody = document.querySelector('#study-schedule-table tbody');
+    
+        function loadSchedule() {
+            const scheduleData = localStorage.getItem('study-schedule');
+            if (scheduleData) {
+                return JSON.parse(scheduleData);
+            }
+            // جدول افتراضي لو مفيش بيانات
+            const defaultSchedule = {};
+            SCHEDULE_DAYS.forEach(day => {
+                defaultSchedule[day] = {};
+                SCHEDULE_TIMES.forEach(time => {
+                    defaultSchedule[day][time] = 'راحة / مراجعة';
+                });
+            });
+            return defaultSchedule;
+        }
+    
+        function saveSchedule(scheduleData) {
+            localStorage.setItem('study-schedule', JSON.stringify(scheduleData));
+        }
+    
+        function renderSchedule() {
+            scheduleTableBody.innerHTML = '';
+            const schedule = loadSchedule();
+    
+            SCHEDULE_DAYS.forEach(day => {
+                const row = scheduleTableBody.insertRow();
+                row.innerHTML = `<th>${day}</th>`; 
+    
+                SCHEDULE_TIMES.forEach(time => {
+                    const cell = row.insertCell();
+                    cell.textContent = schedule[day][time];
+                    cell.dataset.day = day;
+                    cell.dataset.time = time;
+                    cell.addEventListener('click', editScheduleCell);
+                });
+            });
+        }
+    
+        function editScheduleCell(event) {
+            const cell = event.target;
+            const day = cell.dataset.day;
+            const time = cell.dataset.time;
+            const currentValue = cell.textContent;
+    
+            const newValue = prompt(`أدخل المادة الجديدة ليوم ${day} في ${time}:`, currentValue);
+            
+            if (newValue !== null) {
+                const trimmedValue = newValue.trim() || 'راحة / مراجعة';
+                cell.textContent = trimmedValue;
+                
+                // حفظ التعديل
+                const schedule = loadSchedule();
+                schedule[day][time] = trimmedValue;
+                saveSchedule(schedule);
+            }
+        }
+    
+        function initializeSchedule() {
+            renderSchedule();
+        }
+    
+        // ----------------------------------------------------------------------
+        // 7. تأثير الماتريكس المتحرك (Matrix Effect)
+        // ----------------------------------------------------------------------
+        
+        let matrixInterval;
+        let matrixCanvasId = 'matrix-background';
+    
+        function startMatrixEffect(canvasId = 'matrix-background') {
+            const targetCanvas = document.getElementById(canvasId);
+            if (!targetCanvas) return;
+            
+            const targetCtx = targetCanvas.getContext('2d');
+            matrixCanvasId = canvasId;
+    
+            // إعداد شفافية الخلفية الأساسية عند تفعيل خلفية فرعية
+            document.getElementById('matrix-background').style.opacity = (canvasId === 'matrix-background' ? '0.8' : '0.1');
+            
+            targetCanvas.width = window.innerWidth;
+            targetCanvas.height = window.innerHeight;
+            
+            const fontSize = 15;
+            const columns = targetCanvas.width / fontSize;
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1; 
+            }
+    
+            function draw() {
+                // تأثير التلاشي
+                targetCtx.fillStyle = 'rgba(18, 18, 18, 0.05)';
+                targetCtx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
+    
+                // لون النص
+                targetCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--matrix-color');
+                targetCtx.font = `${fontSize}px Share Tech Mono`;
+    
+                for (let i = 0; i < drops.length; i++) {
+                    const text = String.fromCharCode(48 + Math.random() * 75); 
+                    targetCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+    
+                    // إعادة النقطة للبداية
+                    if (drops[i] * fontSize > targetCanvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+    
+            clearInterval(matrixInterval); 
+            matrixInterval = setInterval(draw, 33); // سرعة الحركة
+        }
+    
+        function stopMatrixEffect() {
+            clearInterval(matrixInterval);
+            // إعادة إظهار الماتريكس الأساسية بالكامل
+            document.getElementById('matrix-background').style.opacity = '0.8';
+            // مسح محتوى الماتريكس الفرعية
+            const techCanvas = document.getElementById('matrix-tech-background');
+            if (techCanvas) {
+                const techCtx = techCanvas.getContext('2d');
+                techCtx.clearRect(0, 0, techCanvas.width, techCanvas.height); 
+            }
+        }
+    
+        window.addEventListener('resize', () => {
+            // إعادة تشغيل الماتريكس عند تغيير حجم الشاشة
+             if (!document.getElementById('home-view').classList.contains('hidden')) {
+                startMatrixEffect('matrix-background');
+             } else if (!document.getElementById('tech-view').classList.contains('hidden')) {
+                 startMatrixEffect('matrix-tech-background');
+             }
+        });
+    
+        // زر تبديل الألوان
+        document.getElementById('color-switcher-btn').addEventListener('click', () => {
+            document.body.classList.toggle('green-mode');
+            // إعادة تشغيل الماتريكس لتغيير اللون فوراً
+            startMatrixEffect(matrixCanvasId); 
+        });
+    
+        // عند تحميل الصفحة، ابدأ خلفية الماتريكس الرئيسية
+        window.onload = () => {
+            startMatrixEffect('matrix-background');
+        };
+    
+        // ----------------------------------------------------------------------
+        // 8. التعامل مع العوالم الفرعية (Sub-Views)
+        // ----------------------------------------------------------------------
+    
+        const subViewContent = document.getElementById('sub-view-content');
+    
+        // فتح العالم الفرعي
+        document.querySelectorAll('.open-sub-view').forEach(card => {
+            card.addEventListener('click', function() {
+                const subCategory = this.dataset.subCategory;
+                const parentView = this.closest('section').id;
+    
+                // إخفاء الصفحة الرئيسية
+                document.getElementById(parentView).classList.add('hidden');
+                
+                // إيقاف الماتريكس الفرعية عند فتح الـModal
+                stopMatrixEffect();
+                
+                // إظهار النافذة المنبثقة
+                subView.classList.remove('hidden');
+    
+                // ملء المحتوى بناءً على الفئة
+                renderSubViewContent(subCategory, parentView);
+            });
+        });
+    
+        // إغلاق العالم الفرعي
+        document.getElementById('close-sub-view-btn').addEventListener('click', function() {
+            subView.classList.add('hidden');
+            // إظهار القسم الرئيسي اللي كنا فيه 
+            const lastParentId = this.dataset.parent || 'home-view';
+            document.getElementById(lastParentId).classList.remove('hidden');
+            if (lastParentId === 'tech-view') {
+                 startMatrixEffect('matrix-tech-background'); // إعادة تشغيل الماتريكس الفرعية لو كنا في قسم البرمجة
+            }
+        });
+    
+        // ملء محتوى العالم الفرعي
+        function renderSubViewContent(subCategory, parentViewId) {
+            const data = SUB_VIEW_DATA[subCategory];
+            if (!data) return;
+            
+            const titleElement = document.getElementById('sub-view-title');
+            const importanceElement = document.getElementById('sub-view-importance');
+            
+            // مسح الـGrid القديمة (لو موجودة)
+            const existingGrid = subViewContent.querySelector('.world-features-grid');
+            if(existingGrid) existingGrid.remove();
+    
+            // تحديث البيانات
+            titleElement.textContent = data.title;
+            importanceElement.innerHTML = `<h4>لماذا ${data.title}؟</h4><p>${data.importance}</p>`;
+            document.getElementById('close-sub-view-btn').dataset.parent = parentViewId;
+    
+            // بناء الـGrid الجديدة
+            const featuresGrid = document.createElement('div');
+            featuresGrid.className = 'world-features-grid';
+            
+            data.features.forEach(feature => {
+                const box = document.createElement('div');
+                box.className = 'feature-box';
+                box.innerHTML = `
+                    <h4><i class="${feature.icon}"></i> ${feature.name}</h4>
+                    <p>${feature.desc}</p>
+                    <a href="${feature.link}" target="_blank">${feature.name.includes("Visual Studio Code") ? "تحميل المحرر" : "بدء التعلم"} <i class="fas fa-external-link-alt"></i></a>
+                `;
+                featuresGrid.appendChild(box);
+            });
+            
+            subViewContent.appendChild(featuresGrid);
+        }
+        
+    </script>
+</body>
+</html>
